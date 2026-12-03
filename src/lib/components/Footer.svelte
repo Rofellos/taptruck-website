@@ -89,7 +89,7 @@ import { trackEvent } from '$lib/utils/analytics';
 			<div class="font-semibold">Contact</div>
 			<div class="mt-2 grid gap-2 text-fg/70">
 				<span>info@taptruckvi.ca</span>
-				<span>(437)-350-0049</span>
+				<span>(250) 589-2665</span>
 			</div>
 		</div>
 

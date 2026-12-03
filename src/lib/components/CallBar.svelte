@@ -1,5 +1,5 @@
 <a
-	href="tel:14373500049"
+	href="tel:+12505892665"
 	data-track-location="floating_call_button"
 	class="
 		fixed bottom-8 right-8
@@ -23,7 +23,7 @@
 	<div class="flex flex-col leading-tight md:pl-2">
 		<span class="text-xs text-white/70">Call to book</span>
 		<span class="text-sm font-semibold tracking-tight">
-			437-350-0049
+			250-589-2665
 		</span>
 	</div>
 </a>

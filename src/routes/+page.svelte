@@ -21,7 +21,7 @@
 		"alternateName": "Tap Truck VI",
 		"description": "Vancouver Island's vintage mobile bar tap truck available for weddings, private events, and corporate functions across Victoria BC, Nanaimo, Cowichan Valley and all of Vancouver Island.",
 		"url": "https://taptruckvi.ca",
-		"telephone": "4373500049",
+		"telephone": "+1-250-589-2665",
 		"image": "https://taptruckvi.ca/Truck_on_grass.jpg",
 		"logo": "https://taptruckvi.ca/badge_final.png",
 		"priceRange": "$$",

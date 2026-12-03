@@ -7,8 +7,8 @@
 </svelte:head>
 
 <script>
-  const phoneNumber = "(437) 350-0049";
-  const phoneHref = "tel:+14373500049";
+  const phoneNumber = "(250) 589-2665";
+  const phoneHref = "tel:+12505892665";
   // Conversion tracking fires from the quote form itself (see trackQuoteSubmit
   // in $lib/utils/analytics), so reloads or direct visits here don't count as leads.
 </script>
