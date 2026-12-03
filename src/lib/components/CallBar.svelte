@@ -1,21 +1,6 @@
-<script lang="ts">
-	import { trackEvent } from '$lib/utils/analytics';
-</script>
-
 <a
 	href="tel:14373500049"
-    on:click={(e) => {
-	e.preventDefault();
-
-	trackEvent('call_click', {
-		event_category: 'engagement',
-		event_label: 'floating_call_button'
-	});
-	setTimeout(() => {
-		window.location.href = 'tel:14373500049';
-	}, 150);
-    }}
-    
+	data-track-location="floating_call_button"
 	class="
 		fixed bottom-8 right-8
 		inline-flex items-center gap-2 rounded-full

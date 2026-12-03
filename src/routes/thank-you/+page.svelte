@@ -9,13 +9,8 @@
 <script>
   const phoneNumber = "(437) 350-0049";
   const phoneHref = "tel:+14373500049";
-  import { onMount } from 'svelte';
-
-  onMount(() => {
-    if (typeof window !== 'undefined' && window.fbq) {
-      window.fbq('track', 'Lead');
-    }
-  });
+  // Conversion tracking fires from the quote form itself (see trackQuoteSubmit
+  // in $lib/utils/analytics), so reloads or direct visits here don't count as leads.
 </script>
 
 <section class="bg-stone-50 px-6 pt-36 pb-24 text-stone-900">

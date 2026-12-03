@@ -9,7 +9,21 @@
 
   import { afterNavigate } from '$app/navigation';
   import { browser } from '$app/environment';
+  import { onMount } from 'svelte';
+  import { captureAttribution, trackPhoneClick } from '$lib/utils/analytics';
   let firstNavigation = true;
+
+  onMount(() => {
+    captureAttribution();
+
+    // One listener for every tel: link on the site (call bar, footer, thank-you page...)
+    const onClick = (e: MouseEvent) => {
+      const link = (e.target as HTMLElement | null)?.closest?.('a[href^="tel:"]');
+      if (link) trackPhoneClick(link.getAttribute('data-track-location') ?? window.location.pathname);
+    };
+    document.addEventListener('click', onClick, { capture: true });
+    return () => document.removeEventListener('click', onClick, { capture: true });
+  });
 
   if (browser) {
     afterNavigate(() => {

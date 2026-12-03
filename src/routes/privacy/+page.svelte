@@ -34,7 +34,9 @@
 				<p class="mt-2">
 					We use tools like Google Analytics and Meta Pixel to understand how visitors use
 					our website and to improve our marketing. These tools may use cookies or similar
-					technologies to collect anonymous usage data.
+					technologies to collect anonymous usage data. When you submit a quote request, we
+					share your email address and phone number with Google Ads in hashed (encrypted)
+					form, solely to measure whether our ads led to your request.
 				</p>
 			</div>
 

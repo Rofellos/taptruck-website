@@ -23,6 +23,14 @@
 		calcTotal
 	} from '$lib/pricing';
 	import type { CalcState, Package } from '$lib/pricing';
+	import type { SubmitFunction } from '@sveltejs/kit';
+	import {
+		newQuoteId,
+		trackQuoteStart,
+		trackQuoteSubmit,
+		leadSourceLabel,
+		getAttribution
+	} from '$lib/utils/analytics';
 
 	let selected: 'wedding' | 'private' | null = 'wedding';
 	let expandedPackage: string | null = null;
@@ -126,6 +134,38 @@
 	function toggleCalc(name: string) {
 		ensureCalc(name);
 		calcOpen = calcOpen === name ? null : name;
+		if (calcOpen) trackQuoteStart(name);
+	}
+
+	// Adds a quote ID + lead source to the submission, then fires the conversion
+	// only once the server has accepted it (result = redirect to /thank-you).
+	function quoteSubmit(pkg: Package): SubmitFunction {
+		return ({ formData }) => {
+			const quoteId = newQuoteId();
+			const attribution = getAttribution();
+			formData.set('quoteId', quoteId);
+			formData.set('leadSource', leadSourceLabel());
+			formData.set('landingPage', attribution.landing_page ?? '');
+			formData.set('utmContent', attribution.utm_content ?? '');
+
+			const email = String(formData.get('email') ?? '');
+			const phone = String(formData.get('phone') ?? '');
+			const state = calc[pkg.name];
+
+			return async ({ result, update }) => {
+				if (result.type === 'redirect') {
+					trackQuoteSubmit({
+						quoteId,
+						total: state ? calcTotal(pkg, state) : pkg.normalPrice,
+						packageName: pkg.name,
+						eventDate: state?.date,
+						email,
+						phone
+					});
+				}
+				await update();
+			};
+		};
 	}
 	// ----------------------------------------------------------------------------
 
@@ -496,7 +536,7 @@
 									     itself rather than trusting the hidden fields below. -->
 									<form
 										method="POST"
-										use:enhance
+										use:enhance={quoteSubmit(pkg)}
 										class="space-y-3 border-t border-fg/10 pt-4"
 									>
 										<input type="hidden" name="packageName" value={pkg.name} />

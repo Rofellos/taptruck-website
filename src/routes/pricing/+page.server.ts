@@ -55,6 +55,10 @@ export const actions: Actions = {
 		const phone = String(data.get('phone') ?? '').trim();
 		const location = String(data.get('location') ?? '').trim();
 		const details = String(data.get('details') ?? '').trim();
+		const quoteId = String(data.get('quoteId') ?? '').trim().slice(0, 40);
+		const leadSource = String(data.get('leadSource') ?? '').trim().slice(0, 200) || 'direct / unknown';
+		const landingPage = String(data.get('landingPage') ?? '').trim().slice(0, 200);
+		const utmContent = String(data.get('utmContent') ?? '').trim().slice(0, 200);
 
 		// Recompute the total server-side from the package + selections — the
 		// number submitted from the browser is never trusted as the price.
@@ -117,6 +121,9 @@ ${escapeHtml(details)}
 
     <p style="margin-top:16px; font-size:12px; color:#6b7280;">
       Source: taptruckvi.ca pricing calculator<br/>
+      <strong>Lead source:</strong> ${escapeHtml(leadSource)}${utmContent ? ` (${escapeHtml(utmContent)})` : ''}<br/>
+      ${landingPage ? `First page: ${escapeHtml(landingPage)}<br/>` : ''}
+      ${quoteId ? `Quote ID: ${escapeHtml(quoteId)}<br/>` : ''}
       IP: ${escapeHtml(getClientAddress())}
     </p>
   </div>
