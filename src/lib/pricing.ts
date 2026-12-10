@@ -18,7 +18,7 @@ export const weddingPackages: Package[] = [
 	{
 		name: 'The Classic Pour',
 		snippet: 'A clean, elegant bar service for your big day.',
-		normalPrice: 1700,
+		normalPrice: 1417,
 		hours: 4,
 		bartenders: 1,
 		taps: 4,
@@ -37,7 +37,7 @@ export const weddingPackages: Package[] = [
 	{
 		name: 'Tap Truck Signature',
 		snippet: 'The most popular choice - more taps, more time, two bartenders.',
-		normalPrice: 2200,
+		normalPrice: 1833,
 		hours: 6,
 		bartenders: 2,
 		taps: 4,
@@ -58,7 +58,7 @@ export const weddingPackages: Package[] = [
 	{
 		name: 'Tap Truck Premium',
 		snippet: 'The full experience - cocktails, styling, and everything taken care of.',
-		normalPrice: 3000,
+		normalPrice: 2500,
 		hours: 8,
 		bartenders: 2,
 		taps: 4,
@@ -82,7 +82,7 @@ export const privatePackages: Package[] = [
 	{
 		name: 'Tap Truck Lite',
 		snippet: 'A great intro to the truck experience for smaller gatherings.',
-		normalPrice: 900,
+		normalPrice: 750,
 		hours: 2,
 		bartenders: 1,
 		taps: 2,
@@ -100,7 +100,7 @@ export const privatePackages: Package[] = [
 	{
 		name: 'Tap Truck Full Pour',
 		snippet: 'More taps, more time - perfect for a proper party.',
-		normalPrice: 1200,
+		normalPrice: 1000,
 		hours: 3,
 		bartenders: 1,
 		taps: 4,

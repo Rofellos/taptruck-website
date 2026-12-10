@@ -17,7 +17,7 @@
     },
     {
       q: "How much does it cost to hire the Tap Truck?",
-      a: "Private event packages start at \$900 + GST for up to 2 hours. Wedding packages start at \$1,700 + GST for up to 4 hours of service. Our most popular wedding package - the Tap Truck Signature - is \$2,200 + GST and includes 6 hours, four tap beverages, and two licensed bartenders. See our pricing page for full details."
+      a: "Private event packages start at \$750 + GST for up to 2 hours. Wedding packages start at \$1,417 + GST for up to 4 hours of service. Our most popular wedding package - the Tap Truck Signature - is \$1,833 + GST off-peak and includes 6 hours, four tap beverages, and two licensed bartenders. Peak-season rates (Friday evening to Sunday, July to September) are 20% higher. See our pricing page for full details."
     },
     {
       q: "Does Tap Truck require a liquor permit?",
