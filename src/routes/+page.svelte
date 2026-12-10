@@ -23,16 +23,6 @@
 		return () => mq.removeEventListener('change', update);
 	});
 
-	const nowPouring = [
-		'Craft draft beer',
-		'Cider',
-		'Sparkling wine',
-		'Nitro cold brew',
-		'Italian sodas',
-		'Non-alcoholic',
-		'Cocktails on tap'
-	];
-
 	const drinks = [
 		{
 			title: 'Beer & cider',
@@ -197,21 +187,6 @@
 		</div>
 	</section>
 
-	<!-- NOW POURING --------------------------------------------------------->
-	<section class="overflow-hidden border-y-4 border-double border-[#1e1a15] bg-[#1e1a15] py-4 text-[#f4f1ea]" aria-label="Now pouring">
-		<div class="marquee flex w-max gap-8">
-			{#each [0, 1] as copy}
-				<ul class="flex shrink-0 items-center gap-8" aria-hidden={copy === 1}>
-					<li class="eyebrow text-[#e6de7a]">&#9670; Now pouring &#9670;</li>
-					{#each nowPouring as drink}
-						<li class="condensed whitespace-nowrap text-lg uppercase tracking-[0.12em]">{drink}</li>
-						<li class="text-[#e6de7a]" aria-hidden="true">&middot;</li>
-					{/each}
-				</ul>
-			{/each}
-		</div>
-	</section>
-
 	<!-- CHAPTER 1: DRY HIRE -------------------------------------------------->
 	<section class="chapter">
 		<figure class="chapter-photo">
@@ -248,7 +223,7 @@
 	<!-- CHAPTER 2: SELF-CONTAINED ------------------------------------------->
 	<section class="chapter chapter-dark lg:[&>figure]:order-2">
 		<figure class="chapter-photo">
-			<img src={img('side-bar').src} srcset={img('side-bar').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="Two Tap Truck bartenders smiling behind the side bar next to the truck" loading="lazy" class="object-[60%_55%]" />
+			<img src={img('taps-day').src} srcset={img('taps-day').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="Close-up of the four taps on the truck's weathered wood bar, parked beside an old barn" loading="lazy" class="object-[35%_45%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
 				<p class="eyebrow text-[#e6de7a]">Every booking includes</p>
@@ -324,12 +299,12 @@
 	<!-- CHAPTER 4: EVENTS --------------------------------------------------->
 	<section class="chapter lg:[&>figure]:order-2">
 		<figure class="chapter-photo">
-			<img src={img('photographed').src} srcset={img('photographed').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="A guest snapping the tap truck on her phone beside an old barn" loading="lazy" class="object-[58%_55%]" />
+			<img src={img('cheers').src} srcset={img('cheers').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="Two guests clinking glasses of cider and beer in front of the truck's taps" loading="lazy" class="object-[55%_55%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
 				<p class="eyebrow text-[#e6de7a]">Where we pour</p>
 				<h2 class="display caption-title">Made for the<br />moments that matter.</h2>
-				<p class="caption-line">Fair warning: everyone wants a photo with it.</p>
+				<p class="caption-line">Glasses up - this one's for you.</p>
 			</figcaption>
 		</figure>
 		<div class="chapter-body">
@@ -693,15 +668,6 @@
 		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 	}
 
-	.marquee {
-		animation: marquee 40s linear infinite;
-	}
-	@keyframes marquee {
-		to {
-			transform: translateX(calc(-50% - 1rem));
-		}
-	}
-
 	:global(.reveal-init) {
 		opacity: 0;
 		transform: translateY(24px);
@@ -713,15 +679,6 @@
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.marquee {
-			animation: none;
-			flex-wrap: wrap;
-			width: auto;
-			justify-content: center;
-		}
-		.marquee ul:last-child {
-			display: none;
-		}
 		.expand,
 		.more-icon {
 			transition: none;
