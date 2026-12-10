@@ -209,7 +209,7 @@
 	<title>Pricing & Booking | Tap Truck Vancouver Island</title>
 	<meta
 		name="description"
-		content="Tap Truck VI pricing & booking: wedding packages from $1,417 and private event packages from $750 (+GST). Peak-season rates apply Friday evening through Sunday, July-September. Build your exact quote and request to book right on this page."
+		content="Tap Truck VI pricing & booking: wedding packages from $1,400 and private event packages from $750 (+GST). Peak-season rates apply Friday evening through Sunday, July-September. Build your exact quote and request to book right on this page."
 	/>
 	{@html `<script type="application/ld+json">${JSON.stringify(offerSchema)}<\/script>`}
 </svelte:head>

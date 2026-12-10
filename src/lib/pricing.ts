@@ -18,7 +18,7 @@ export const weddingPackages: Package[] = [
 	{
 		name: 'The Classic Pour',
 		snippet: 'A clean, elegant bar service for your big day.',
-		normalPrice: 1417,
+		normalPrice: 1400,
 		hours: 4,
 		bartenders: 1,
 		taps: 4,
@@ -37,7 +37,7 @@ export const weddingPackages: Package[] = [
 	{
 		name: 'Tap Truck Signature',
 		snippet: 'The most popular choice - more taps, more time, two bartenders.',
-		normalPrice: 1833,
+		normalPrice: 1900,
 		hours: 6,
 		bartenders: 2,
 		taps: 4,
