@@ -183,7 +183,7 @@
 				g.pkgs.map((p) => ({
 					'@type': 'Offer',
 					name: p.name,
-					description: `${p.snippet} Includes: ${p.items.join('; ')}. Peak-season rate (Fri evening-Sun, Jul-Sep): ${fmtMoney(peakOf(p.normalPrice))} + GST.`,
+					description: `${p.snippet} Includes: ${p.items.join('; ')}. Peak-season rate (Saturdays, Jul-Sep): ${fmtMoney(peakOf(p.normalPrice))} + GST.`,
 					category: g.group,
 					price: p.normalPrice.toFixed(2),
 					priceCurrency: 'CAD',
@@ -204,7 +204,7 @@
 	<title>Pricing & Booking | Tap Truck Vancouver Island</title>
 	<meta
 		name="description"
-		content="Tap Truck VI pricing & booking: wedding packages from $1,400 and private event packages from $750 (+GST). Peak-season rates apply Friday evening through Sunday, July-September. Build your exact quote and request to book right on this page."
+		content="Tap Truck VI pricing & booking: wedding packages from $1,400 and private event packages from $750 (+GST). Peak-season rates apply to Saturdays, July-September. Build your exact quote and request to book right on this page."
 	/>
 	{@html `<script type="application/ld+json">${JSON.stringify(offerSchema)}<\/script>`}
 </svelte:head>
@@ -227,7 +227,7 @@
 				licensed bartenders. Prices below are in Canadian dollars and exclude GST.
 				The first {FREE_KM} km of travel from our Esquimalt base is included; ${PER_KM_RATE}/km
 				one-way applies beyond that. Peak-season pricing (a {Math.round((PEAK_MULTIPLIER - 1) * 100)}%
-				premium) applies to events Friday evening through Sunday, July through September.
+				premium) applies to Saturday events, July through September.
 			</p>
 			{#each packageGroups as group}
 				<h3>{group.group}</h3>
@@ -272,7 +272,7 @@
 			</p>
 			<p class="mt-4 text-sm leading-6 text-fg/55">
 				All packages include the first {FREE_KM} km of travel from our Esquimalt base. Peak-season
-				dates (Friday evening through Sunday, July-September) carry a
+				dates (Saturdays, July-September) carry a
 				{Math.round((PEAK_MULTIPLIER - 1) * 100)}% seasonal rate.
 			</p>
 		</div>
@@ -379,7 +379,7 @@
 								{fmtMoney(pkg.normalPrice)} + GST
 							</p>
 							<p class="text-xs text-fg/50">
-								Peak season (Fri eve-Sun, Jul-Sep): {fmtMoney(peakOf(pkg.normalPrice))} + GST
+								Peak season (Saturdays, Jul-Sep): {fmtMoney(peakOf(pkg.normalPrice))} + GST
 							</p>
 
 							<!-- Inclusions dropdown toggle -->
@@ -430,13 +430,13 @@
 										/>
 										{#if !calc[pkg.name].date}
 											<p class="mt-1 text-xs text-fg/50">
-												Fri evening-Sun dates in July-September are peak season: {fmtMoney(peakOf(pkg.normalPrice))} instead of {fmtMoney(pkg.normalPrice)}.
+												Saturdays in July-September are peak season: {fmtMoney(peakOf(pkg.normalPrice))} instead of {fmtMoney(pkg.normalPrice)}.
 											</p>
 										{/if}
 										{#if calc[pkg.name].date}
 											<p class="mt-1 text-xs {isPeakDate(calc[pkg.name].date) ? 'font-semibold text-[rgb(var(--brand-accent))]' : 'text-fg/50'}">
 												{isPeakDate(calc[pkg.name].date)
-													? `Peak season date: package is ${fmtMoney(peakOf(pkg.normalPrice))} (Fri evening-Sun, Jul-Sep)`
+													? `Peak season date: package is ${fmtMoney(peakOf(pkg.normalPrice))} (Saturdays, Jul-Sep)`
 													: `Off-peak date: package is ${fmtMoney(pkg.normalPrice)}`}
 											</p>
 										{/if}

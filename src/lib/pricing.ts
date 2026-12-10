@@ -130,7 +130,7 @@ export function findPackage(name: string): Package | undefined {
 }
 
 // --- Peak season & add-on rates ---------------------------------------------
-// Peak season: Friday evening through Sunday, July through September.
+// Peak season: Saturdays, July through September.
 export const PEAK_MULTIPLIER = 1.2;
 export const FREE_KM = 40;
 export const PER_KM_RATE = 3;
@@ -152,9 +152,9 @@ export function isPeakDate(dateStr: string): boolean {
 	const d = new Date(dateStr + 'T12:00:00');
 	if (isNaN(d.getTime())) return false;
 	const month = d.getMonth() + 1; // 1-12
-	const day = d.getDay(); // 0 = Sun ... 5 = Fri, 6 = Sat
+	const day = d.getDay(); // 0 = Sun ... 6 = Sat
 	const isPeakMonth = month >= 7 && month <= 9;
-	const isPeakDay = day === 5 || day === 6 || day === 0;
+	const isPeakDay = day === 6;
 	return isPeakMonth && isPeakDay;
 }
 
