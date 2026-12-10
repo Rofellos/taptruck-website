@@ -22,7 +22,7 @@ export const weddingPackages: Package[] = [
 		normalPrice: 1400,
 		hours: 4,
 		bartenders: 1,
-		hourRate: 150,
+		hourRate: 200,
 		taps: 4,
 		items: [
 			'Up to 4 hours of service',
@@ -42,7 +42,7 @@ export const weddingPackages: Package[] = [
 		normalPrice: 1900,
 		hours: 6,
 		bartenders: 2,
-		hourRate: 300,
+		hourRate: 400,
 		taps: 4,
 		highlight: true,
 		items: [
@@ -64,7 +64,7 @@ export const weddingPackages: Package[] = [
 		normalPrice: 2500,
 		hours: 8,
 		bartenders: 2,
-		hourRate: 300,
+		hourRate: 400,
 		taps: 4,
 		items: [
 			'Up to 8 hours of service',
@@ -89,7 +89,7 @@ export const privatePackages: Package[] = [
 		normalPrice: 750,
 		hours: 2,
 		bartenders: 1,
-		hourRate: 150,
+		hourRate: 200,
 		taps: 2,
 		items: [
 			'Up to 2 hours of service',
@@ -108,7 +108,7 @@ export const privatePackages: Package[] = [
 		normalPrice: 1000,
 		hours: 3,
 		bartenders: 1,
-		hourRate: 150,
+		hourRate: 200,
 		taps: 4,
 		items: [
 			'Up to 3 hours of service',
@@ -134,10 +134,10 @@ export function findPackage(name: string): Package | undefined {
 export const PEAK_MULTIPLIER = 1.2;
 export const FREE_KM = 40;
 export const PER_KM_RATE = 3;
-export const BARTENDER_RATE = 250;
+export const BARTENDER_RATE = 300;
 export const MAX_EXTRA_BARTENDERS = 1;
-export const TAP_LINE_RATE = 100;
-export const COCKTAIL_RATE = 200;
+export const TAP_LINE_RATE = 150;
+export const COCKTAIL_RATE = 300;
 
 export function peakOf(normal: number): number {
 	return Math.round(normal * PEAK_MULTIPLIER);

@@ -57,7 +57,7 @@
 			items: [
 				{
 					label: 'Additional service hours',
-					detail: 'Need some more time? Tack it on - $150/hr on one-bartender packages, $300/hr on two-bartender packages.'
+					detail: 'Need some more time? Tack it on - $200/hr on one-bartender packages, $400/hr on two-bartender packages.'
 				},
 				{
 					label: 'Early setup / late breakdown',
