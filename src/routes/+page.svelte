@@ -279,12 +279,12 @@
 	<!-- CHAPTER 3: HOW IT WORKS --------------------------------------------->
 	<section class="chapter">
 		<figure class="chapter-photo">
-			<img src={img('inspect').src} srcset={img('inspect').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="Checking the tap handles on the truck before guests arrive" loading="lazy" class="object-[55%_50%]" />
+			<img src={img('field').src} srcset={img('field').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="The 1932 Chevy tap truck parked on the grass beside a split-rail fence and open field" loading="lazy" class="object-[68%_60%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
 				<p class="eyebrow text-[#e6de7a]">How it works</p>
 				<h2 class="display caption-title">Four steps<br />to last call.</h2>
-				<p class="caption-line">We sweat the details, so you don't have to.</p>
+				<p class="caption-line">Easy as one, two, three, pour.</p>
 			</figcaption>
 		</figure>
 		<div class="chapter-body">
@@ -313,7 +313,7 @@
 
 	<!-- INTERSTITIAL -------------------------------------------------------->
 	<section class="relative h-[75svh] min-h-[460px] overflow-hidden bg-black md:h-[60vh] lg:h-[80vh]">
-		<img src={img('pour-blur').src} srcset={img('pour-blur').srcset} sizes="100vw" alt="A bartender mid-pour, blurred with motion" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[50%_40%]" />
+		<img src={img('pour').src} srcset={img('pour').srcset} sizes="100vw" alt="A smiling guest pulling a pour from the truck's tap" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[60%_35%] md:object-[60%_22%] lg:object-[60%_16%]" />
 		<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
 		<div class="grain"></div>
 		<p use:reveal class="display absolute inset-x-0 bottom-10 z-[2] mx-auto max-w-6xl px-5 text-4xl leading-tight text-white md:px-10 lg:text-6xl">
@@ -324,12 +324,12 @@
 	<!-- CHAPTER 4: EVENTS --------------------------------------------------->
 	<section class="chapter lg:[&>figure]:order-2">
 		<figure class="chapter-photo">
-			<img src={img('window').src} srcset={img('window').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="A guest leaning out of the truck's window, laughing" loading="lazy" class="object-[62%_50%]" />
+			<img src={img('photographed').src} srcset={img('photographed').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="A guest snapping the tap truck on her phone beside an old barn" loading="lazy" class="object-[58%_55%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
 				<p class="eyebrow text-[#e6de7a]">Where we pour</p>
 				<h2 class="display caption-title">Made for the<br />moments that matter.</h2>
-				<p class="caption-line">And the ones that just need a really good drink.</p>
+				<p class="caption-line">Fair warning: everyone wants a photo with it.</p>
 			</figcaption>
 		</figure>
 		<div class="chapter-body">
