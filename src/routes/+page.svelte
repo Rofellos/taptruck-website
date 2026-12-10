@@ -361,7 +361,7 @@
 			<p class="eyebrow text-[#966a0b]">Packages</p>
 			<h2 class="display mt-3 text-4xl leading-none sm:text-5xl">Honest pricing, up front</h2>
 			<p class="mx-auto mt-4 max-w-xl leading-7 text-[#1e1a15]/75">
-				Base prices shown, plus GST. Peak-season pricing applies to Friday-Sunday dates in July
+				Base prices shown, plus GST. Peak-season pricing applies to Saturdays in July
 				through September.
 			</p>
 		</div>
