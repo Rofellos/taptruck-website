@@ -10,7 +10,6 @@
 		PEAK_MULTIPLIER,
 		FREE_KM,
 		PER_KM_RATE,
-		HOUR_RATE,
 		BARTENDER_RATE,
 		TAP_LINE_RATE,
 		COCKTAIL_RATE,
@@ -58,8 +57,7 @@
 			items: [
 				{
 					label: 'Additional service hours',
-					detail: 'Need some more time? Tack it on.',
-					price: HOUR_RATE
+					detail: 'Need some more time? Tack it on - $150/hr on one-bartender packages, $300/hr on two-bartender packages.'
 				},
 				{
 					label: 'Early setup / late breakdown',
@@ -106,8 +104,7 @@
 			items: [
 				{ label: 'Custom drink menu signage', detail: 'Printed or chalkboard style' },
 				{ label: 'Branded cup sleeves or napkins', detail: 'Minimum order applies' },
-				{ label: 'Floral or greenery bar styling', detail: 'Coordinated with your florist' },
-				{ label: 'Full side bar setup', detail: 'Included in Premium, add-on for others' }
+				{ label: 'Floral or greenery bar styling', detail: 'Coordinated with your florist' }
 			]
 		},
 		{
@@ -431,11 +428,16 @@
 											bind:value={calc[pkg.name].date}
 											class="mt-1 block w-full max-width:100% textfield appearance-none rounded-xl max-w-full min-w-0 border border-fg/15 bg-white px-3 py-2 text-sm"
 										/>
+										{#if !calc[pkg.name].date}
+											<p class="mt-1 text-xs text-fg/50">
+												Fri evening-Sun dates in July-September are peak season: {fmtMoney(peakOf(pkg.normalPrice))} instead of {fmtMoney(pkg.normalPrice)}.
+											</p>
+										{/if}
 										{#if calc[pkg.name].date}
 											<p class="mt-1 text-xs {isPeakDate(calc[pkg.name].date) ? 'font-semibold text-[rgb(var(--brand-accent))]' : 'text-fg/50'}">
 												{isPeakDate(calc[pkg.name].date)
-													? 'Peak season rate applies (Fri evening-Sun, Jul-Sep)'
-													: 'Off-peak rate applies'}
+													? `Peak season date: package is ${fmtMoney(peakOf(pkg.normalPrice))} (Fri evening-Sun, Jul-Sep)`
+													: `Off-peak date: package is ${fmtMoney(pkg.normalPrice)}`}
 											</p>
 										{/if}
 									</div>
@@ -460,7 +462,7 @@
 									<div class="grid grid-cols-2 gap-3">
 										<div>
 											<label class="text-xs font-semibold uppercase tracking-wide text-fg/60" for="hours-{pkg.name}">
-												Extra hours:
+												Extra hours ({fmtMoney(pkg.hourRate)}/hr):
 											</label>
 											<select
 												id="hours-{pkg.name}"
@@ -472,20 +474,21 @@
 												{/each}
 											</select>
 										</div>
-										<div>
-											<label class="text-xs font-semibold uppercase tracking-wide text-fg/60" for="bartenders-{pkg.name}">
-												Extra bartenders:
-											</label>
-											<select
-												id="bartenders-{pkg.name}"
-												bind:value={calc[pkg.name].extraBartenders}
-												class="mt-1 w-full rounded-xl border border-fg/15 bg-white px-3 py-2 text-sm"
-											>
-												{#each [0, 1, 2, 3, 4, 5] as n}
-													<option value={n}>{n === 0 ? 'None' : n}</option>
-												{/each}
-											</select>
-										</div>
+										<fieldset>
+											<legend class="text-xs font-semibold uppercase tracking-wide text-fg/60">
+												Extra bartender:
+											</legend>
+											<div class="mt-1 space-y-1.5 text-sm">
+												<label class="flex items-center gap-2">
+													<input type="radio" name="bartenders-{pkg.name}" value={0} bind:group={calc[pkg.name].extraBartenders} class="h-4 w-4" />
+													None
+												</label>
+												<label class="flex items-center gap-2">
+													<input type="radio" name="bartenders-{pkg.name}" value={1} bind:group={calc[pkg.name].extraBartenders} class="h-4 w-4" />
+													+1 ({fmtMoney(BARTENDER_RATE)})
+												</label>
+											</div>
+										</fieldset>
 									</div>
 									{#if pkg.name !== 'Tap Truck Premium'}
 										<label class="flex items-center gap-2 text-sm">

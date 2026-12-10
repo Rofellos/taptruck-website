@@ -11,6 +11,7 @@ export type Package = {
 	items: string[];
 	hours: number;
 	bartenders: number;
+	hourRate: number; // flat price per additional hour of service
 	taps: number;
 };
 
@@ -21,6 +22,7 @@ export const weddingPackages: Package[] = [
 		normalPrice: 1400,
 		hours: 4,
 		bartenders: 1,
+		hourRate: 150,
 		taps: 4,
 		items: [
 			'Up to 4 hours of service',
@@ -31,7 +33,7 @@ export const weddingPackages: Package[] = [
 			'All tap equipment & dispensing hardware',
 			'Ice & cooling for kegs',
 			'Bar tools, cleaning towels & serving essentials',
-			'Side bar setup for service'
+			'Full side bar setup for service'
 		]
 	},
 	{
@@ -40,6 +42,7 @@ export const weddingPackages: Package[] = [
 		normalPrice: 1900,
 		hours: 6,
 		bartenders: 2,
+		hourRate: 300,
 		taps: 4,
 		highlight: true,
 		items: [
@@ -52,7 +55,7 @@ export const weddingPackages: Package[] = [
 			'All tap equipment & dispensing hardware',
 			'Ice & cooling for kegs',
 			'Bar tools, cleaning towels & serving essentials',
-			'Side bar setup for service'
+			'Full side bar setup for service'
 		]
 	},
 	{
@@ -61,6 +64,7 @@ export const weddingPackages: Package[] = [
 		normalPrice: 2500,
 		hours: 8,
 		bartenders: 2,
+		hourRate: 300,
 		taps: 4,
 		items: [
 			'Up to 8 hours of service',
@@ -73,7 +77,7 @@ export const weddingPackages: Package[] = [
 			'All tap equipment & dispensing hardware',
 			'Ice & cooling for kegs',
 			'Bar tools, cleaning towels & serving essentials',
-			'Side bar setup for service'
+			'Full side bar setup for service'
 		]
 	}
 ];
@@ -85,6 +89,7 @@ export const privatePackages: Package[] = [
 		normalPrice: 750,
 		hours: 2,
 		bartenders: 1,
+		hourRate: 150,
 		taps: 2,
 		items: [
 			'Up to 2 hours of service',
@@ -94,7 +99,7 @@ export const privatePackages: Package[] = [
 			'All tap equipment & dispensing hardware',
 			'Ice & cooling for kegs',
 			'Bar tools, cleaning towels & serving essentials',
-			'Side bar setup for service'
+			'Full side bar setup for service'
 		]
 	},
 	{
@@ -103,6 +108,7 @@ export const privatePackages: Package[] = [
 		normalPrice: 1000,
 		hours: 3,
 		bartenders: 1,
+		hourRate: 150,
 		taps: 4,
 		items: [
 			'Up to 3 hours of service',
@@ -112,7 +118,7 @@ export const privatePackages: Package[] = [
 			'All tap equipment & dispensing hardware',
 			'Ice & cooling for kegs',
 			'Bar tools, cleaning towels & serving essentials',
-			'Side bar setup for service'
+			'Full side bar setup for service'
 		]
 	}
 ];
@@ -128,8 +134,8 @@ export function findPackage(name: string): Package | undefined {
 export const PEAK_MULTIPLIER = 1.2;
 export const FREE_KM = 40;
 export const PER_KM_RATE = 3;
-export const HOUR_RATE = 150; // per bartender on site, per additional hour
 export const BARTENDER_RATE = 250;
+export const MAX_EXTRA_BARTENDERS = 1;
 export const TAP_LINE_RATE = 100;
 export const COCKTAIL_RATE = 200;
 
@@ -188,7 +194,7 @@ export function sanitizeCalc(pkg: Package, raw: Partial<CalcState>): CalcState {
 		date: typeof raw.date === 'string' ? raw.date : '',
 		extraTaps: pkg.taps === 2 ? clampInt(Number(raw.extraTaps ?? 0), 0, 2) : 0,
 		extraHours: clampInt(Number(raw.extraHours ?? 0), 0, 5),
-		extraBartenders: clampInt(Number(raw.extraBartenders ?? 0), 0, 5),
+		extraBartenders: clampInt(Number(raw.extraBartenders ?? 0), 0, MAX_EXTRA_BARTENDERS),
 		cocktail: Boolean(raw.cocktail),
 		km: clampInt(Number(raw.km ?? 0), 0, 500)
 	};
@@ -196,8 +202,7 @@ export function sanitizeCalc(pkg: Package, raw: Partial<CalcState>): CalcState {
 
 export function calcTotal(pkg: Package, c: CalcState): number {
 	const base = isPeakDate(c.date) ? peakOf(pkg.normalPrice) : pkg.normalPrice;
-	const bartendersOnSite = pkg.bartenders + c.extraBartenders;
-	const hoursFee = c.extraHours * HOUR_RATE * bartendersOnSite;
+	const hoursFee = c.extraHours * pkg.hourRate;
 	const bartenderFee = c.extraBartenders * BARTENDER_RATE;
 	const tapFee = c.extraTaps * TAP_LINE_RATE;
 	const cocktailFee = c.cocktail ? COCKTAIL_RATE : 0;
@@ -213,12 +218,11 @@ export function describeCalc(pkg: Package, c: CalcState): string[] {
 	if (c.date) lines.push(`Event date: ${c.date}${peak ? ' (peak season)' : ''}`);
 	if (c.extraTaps > 0) lines.push(`Extra tap lines: ${c.extraTaps} (+${fmtMoney(c.extraTaps * TAP_LINE_RATE)})`);
 	if (c.extraHours > 0) {
-		const bartendersOnSite = pkg.bartenders + c.extraBartenders;
 		lines.push(
-			`Extra hours: ${c.extraHours} @ ${fmtMoney(HOUR_RATE)}/bartender x ${bartendersOnSite} bartender(s) (+${fmtMoney(c.extraHours * HOUR_RATE * bartendersOnSite)})`
+			`Extra hours: ${c.extraHours} @ ${fmtMoney(pkg.hourRate)}/hr (+${fmtMoney(c.extraHours * pkg.hourRate)})`
 		);
 	}
-	if (c.extraBartenders > 0) lines.push(`Extra bartenders: ${c.extraBartenders} (+${fmtMoney(c.extraBartenders * BARTENDER_RATE)})`);
+	if (c.extraBartenders > 0) lines.push(`Extra bartender (+${fmtMoney(c.extraBartenders * BARTENDER_RATE)})`);
 	if (c.cocktail) lines.push(`Prebatched cocktail tap (+${fmtMoney(COCKTAIL_RATE)})`);
 	if (c.km > 0) {
 		const fee = mileageFee(c.km);
