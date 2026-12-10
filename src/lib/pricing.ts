@@ -24,7 +24,7 @@ export const weddingPackages: Package[] = [
 		taps: 4,
 		items: [
 			'Up to 4 hours of service',
-			'Two licensed bartenders',
+			'One licensed bartender',
 			'Four tap beverages',
 			'Bottled wine/bubbly service',
 			'Full truck setup & breakdown',
@@ -132,7 +132,6 @@ export const HOUR_RATE = 150; // per bartender on site, per additional hour
 export const BARTENDER_RATE = 250;
 export const TAP_LINE_RATE = 100;
 export const COCKTAIL_RATE = 200;
-export const FERRY_RATE = 250;
 
 export function peakOf(normal: number): number {
 	return Math.round(normal * PEAK_MULTIPLIER);
@@ -163,7 +162,6 @@ export type CalcState = {
 	extraHours: number;
 	extraBartenders: number;
 	cocktail: boolean;
-	ferry: boolean;
 	km: number;
 };
 
@@ -174,7 +172,6 @@ export function freshCalc(): CalcState {
 		extraHours: 0,
 		extraBartenders: 0,
 		cocktail: false,
-		ferry: false,
 		km: 0
 	};
 }
@@ -193,7 +190,6 @@ export function sanitizeCalc(pkg: Package, raw: Partial<CalcState>): CalcState {
 		extraHours: clampInt(Number(raw.extraHours ?? 0), 0, 5),
 		extraBartenders: clampInt(Number(raw.extraBartenders ?? 0), 0, 5),
 		cocktail: Boolean(raw.cocktail),
-		ferry: Boolean(raw.ferry),
 		km: clampInt(Number(raw.km ?? 0), 0, 500)
 	};
 }
@@ -205,9 +201,8 @@ export function calcTotal(pkg: Package, c: CalcState): number {
 	const bartenderFee = c.extraBartenders * BARTENDER_RATE;
 	const tapFee = c.extraTaps * TAP_LINE_RATE;
 	const cocktailFee = c.cocktail ? COCKTAIL_RATE : 0;
-	const ferryFee = c.ferry ? FERRY_RATE : 0;
 	const travelFee = mileageFee(c.km);
-	return base + hoursFee + bartenderFee + tapFee + cocktailFee + ferryFee + travelFee;
+	return base + hoursFee + bartenderFee + tapFee + cocktailFee + travelFee;
 }
 
 // Human-readable line-item breakdown, used to build the booking email.
@@ -225,7 +220,6 @@ export function describeCalc(pkg: Package, c: CalcState): string[] {
 	}
 	if (c.extraBartenders > 0) lines.push(`Extra bartenders: ${c.extraBartenders} (+${fmtMoney(c.extraBartenders * BARTENDER_RATE)})`);
 	if (c.cocktail) lines.push(`Prebatched cocktail tap (+${fmtMoney(COCKTAIL_RATE)})`);
-	if (c.ferry) lines.push(`Ferry required (+${fmtMoney(FERRY_RATE)})`);
 	if (c.km > 0) {
 		const fee = mileageFee(c.km);
 		lines.push(`Distance from Esquimalt: ${c.km} km${fee > 0 ? ` (+${fmtMoney(fee)} travel, ${c.km - FREE_KM} km beyond the free ${FREE_KM} km zone)` : ' (within free zone)'}`);

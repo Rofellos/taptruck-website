@@ -68,7 +68,6 @@ export const actions: Actions = {
 			extraHours: Number(data.get('extraHours') ?? 0),
 			extraBartenders: Number(data.get('extraBartenders') ?? 0),
 			cocktail: data.get('cocktail') === 'yes',
-			ferry: data.get('ferry') === 'yes',
 			km: Number(data.get('km') ?? 0)
 		});
 

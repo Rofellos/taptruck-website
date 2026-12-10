@@ -14,7 +14,6 @@
 		BARTENDER_RATE,
 		TAP_LINE_RATE,
 		COCKTAIL_RATE,
-		FERRY_RATE,
 		peakOf,
 		fmtMoney,
 		isPeakDate,
@@ -73,8 +72,7 @@
 				},
 				{
 					label: 'Is your event on the mainland?',
-					detail: 'No problem at all, just cover the cost of the ferry for our regular sized vehicle.',
-					price: FERRY_RATE
+					detail: "No problem at all - we'll add the ferry fare for our vehicle to your quote."
 				},
 				{
 					label: 'Additional bartender',
@@ -495,10 +493,6 @@
 											Add a prebatched cocktail tap ({fmtMoney(COCKTAIL_RATE)})
 										</label>
 									{/if}
-									<label class="flex items-center gap-2 text-sm">
-										<input type="checkbox" bind:checked={calc[pkg.name].ferry} class="h-4 w-4 rounded border-fg/30" />
-										Mainland event (ferry fee) ({fmtMoney(FERRY_RATE)} flat)
-									</label>
 
 									<div>
 										<div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-fg/60">
@@ -545,7 +539,6 @@
 										<input type="hidden" name="extraHours" value={calc[pkg.name].extraHours} />
 										<input type="hidden" name="extraBartenders" value={calc[pkg.name].extraBartenders} />
 										<input type="hidden" name="cocktail" value={calc[pkg.name].cocktail ? 'yes' : 'no'} />
-										<input type="hidden" name="ferry" value={calc[pkg.name].ferry ? 'yes' : 'no'} />
 										<input type="hidden" name="km" value={calc[pkg.name].km} />
 										<input type="hidden" name="cf-turnstile-response" value={turnstileTokens[pkg.name] ?? ''} />
 
