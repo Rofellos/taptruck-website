@@ -278,8 +278,8 @@
 
 	<!-- CHAPTER 3: HOW IT WORKS --------------------------------------------->
 	<section class="chapter">
-		<figure class="chapter-photo">
-			<img src={img('field').src} srcset={img('field').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="The 1932 Chevy tap truck parked on the grass beside a split-rail fence and open field" loading="lazy" class="object-[68%_60%]" />
+		<figure class="chapter-photo caption-top">
+			<img src={img('valley').src} srcset={img('valley').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="The tap truck parked on a roadside above a farm valley with orchards, barns and forest" loading="lazy" class="object-[55%_88%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
 				<p class="eyebrow text-[#e6de7a]">How it works</p>
@@ -553,6 +553,16 @@
 	.lead {
 		font-size: 1.1rem;
 		line-height: 1.75;
+	}
+
+	/* Caption at the top for photos where the subject sits low in the frame */
+	.caption-top::after {
+		background: linear-gradient(to bottom, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.2) 50%, transparent 70%);
+	}
+	.caption-top .chapter-caption {
+		top: 0;
+		bottom: auto;
+		padding-top: 6rem;
 	}
 
 	/* Read-more button (phones) */
