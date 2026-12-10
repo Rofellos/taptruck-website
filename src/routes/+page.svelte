@@ -312,11 +312,11 @@
 	</section>
 
 	<!-- INTERSTITIAL -------------------------------------------------------->
-	<section class="relative h-[60svh] min-h-[420px] overflow-hidden bg-black md:h-[60vh] lg:h-[80vh]">
-		<img src={img('hill').src} srcset={img('hill').srcset} sizes="100vw" alt="The 1932 Chevy tap truck parked on a country road below a forested hill and farm fields" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[55%_50%] lg:object-[50%_55%]" />
-		<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+	<section class="relative h-[70svh] min-h-[460px] overflow-hidden bg-black md:h-[70vh] lg:h-[85vh]">
+		<img src={img('hill').src} srcset={img('hill').srcset} sizes="(min-width: 768px) 60vw, 100vw" alt="Front view of the 1932 Chevy tap truck parked outside a roadside restaurant, mountains behind" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[55%_75%] md:left-auto md:right-0 md:w-[60%] md:object-[55%_60%]" />
+		<div class="absolute inset-0 bg-gradient-to-b from-black/80 via-black/10 to-transparent md:bg-[linear-gradient(to_right,black_40%,transparent_62%)]"></div>
 		<div class="grain"></div>
-		<p use:reveal class="display absolute inset-x-0 bottom-10 z-[2] mx-auto max-w-6xl px-5 text-4xl leading-tight text-white md:px-10 lg:text-6xl">
+		<p use:reveal class="display absolute inset-x-0 top-10 z-[2] mx-auto max-w-6xl px-5 text-4xl leading-tight text-white md:bottom-auto md:top-1/2 md:-translate-y-1/2 md:px-10 md:text-5xl lg:text-7xl">
 			Have taps,<br /><span class="script normal-case text-[#e6de7a]">will travel.</span>
 		</p>
 	</section>
