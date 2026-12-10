@@ -312,12 +312,12 @@
 	</section>
 
 	<!-- INTERSTITIAL -------------------------------------------------------->
-	<section class="relative h-[75svh] min-h-[460px] overflow-hidden bg-black md:h-[60vh] lg:h-[80vh]">
-		<img src={img('pour').src} srcset={img('pour').srcset} sizes="100vw" alt="A smiling guest pulling a pour from the truck's tap" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[60%_35%] md:object-[60%_22%] lg:object-[60%_16%]" />
+	<section class="relative h-[60svh] min-h-[420px] overflow-hidden bg-black md:h-[60vh] lg:h-[80vh]">
+		<img src={img('hill').src} srcset={img('hill').srcset} sizes="100vw" alt="The 1932 Chevy tap truck parked on a country road below a forested hill and farm fields" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[55%_50%] lg:object-[50%_55%]" />
 		<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
 		<div class="grain"></div>
 		<p use:reveal class="display absolute inset-x-0 bottom-10 z-[2] mx-auto max-w-6xl px-5 text-4xl leading-tight text-white md:px-10 lg:text-6xl">
-			Pour. Cheers.<br /><span class="script normal-case text-[#e6de7a]">Repeat until last call.</span>
+			Have taps,<br /><span class="script normal-case text-[#e6de7a]">will travel.</span>
 		</p>
 	</section>
 
