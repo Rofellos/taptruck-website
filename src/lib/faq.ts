@@ -23,7 +23,7 @@ export const faqGroups = [
 		faqs: [
 			{
 				q: 'What is Tap Truck Vancouver Island?',
-				a: 'Tap Truck is a mobile bar built into a restored 1932 Chevrolet. The back of the truck is a custom wood-panelled tap bar with four taps, and we bring it - with licensed bartenders - to weddings, private parties and corporate events across Vancouver Island and the Lower Mainland. It pours craft beer, cider, sparkling wine, cocktails and non-alcoholic drinks, and it’s a genuine conversation piece guests love to gather around.'
+				a: 'Tap Truck is a mobile bar built into a restored 1932 Chevrolet. The back of the truck is a custom wood-panelled tap bar with four taps, and we bring it - with licensed bartenders - to weddings, private parties and corporate events across Vancouver Island and the Lower Mainland. It pours cocktails, craft beer, cider and non-alcoholic drinks, and it’s a genuine conversation piece guests love to gather around.'
 			},
 			{
 				q: 'What areas do you serve?',
@@ -31,7 +31,7 @@ export const faqGroups = [
 			},
 			{
 				q: 'What’s included in every package?',
-				a: 'Full truck setup and breakdown, all tap equipment and dispensing hardware, ice and cooling for the kegs, bar tools, towels and serving essentials, a full side bar for service, licensed bartenders, and the first ' + FREE_KM + ' km of travel. Wedding packages also include bottled wine and bubbly service.'
+				a: 'Full truck setup and breakdown, all tap equipment and dispensing hardware, ice and cooling for the kegs, bar tools, towels and serving essentials, a full side bar for service, licensed bartenders, and the first ' + FREE_KM + ' km of travel. Wedding packages also include bottled wine service.'
 			},
 			{
 				q: 'Does the truck need power or water hookups?',
@@ -56,15 +56,15 @@ export const faqGroups = [
 			},
 			{
 				q: 'What can go on tap?',
-				a: 'Craft beer, cider, sparkling wine and prosecco, cocktails, kombucha, nitro cold brew, Italian sodas and other non-alcoholic options. We love showcasing Vancouver Island breweries and producers, and we’re happy to point you to our favourites.'
-			},
-			{
-				q: 'How do kegs work?',
-				a: 'Order your kegs from a brewery or liquor store and have them cold and ready to pour at the venue. We hook them up, balance the lines and pour every glass. Not sure what to order? Tell us your guest count and timeline and we’ll help you work out how much you need.'
+				a: 'Cocktails, craft beer, cider, kombucha, nitro cold brew, Italian sodas and other non-alcoholic options. We love showcasing Vancouver Island breweries and producers, and we’re happy to point you to our favourites.'
 			},
 			{
 				q: 'How do cocktails on tap work?',
 				a: 'Simply supply the spirits. We bring every other ingredient - mixers, syrups and fresh garnishes - mix your cocktails fresh on site before the festivities begin, then pour them straight from the tap. The Signature package includes one cocktail tap and the Premium includes two; any other package can add one.'
+			},
+			{
+				q: 'How do kegs work?',
+				a: 'Order your kegs from a brewery or liquor store and have them cold and ready to pour at the venue. We hook them up, balance the lines and pour every glass. Not sure what to order? Tell us your guest count and timeline and we’ll help you work out how much you need.'
 			},
 			{
 				q: 'How much should I order?',

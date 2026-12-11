@@ -377,11 +377,7 @@
 											bind:value={calc[pkg.name].date}
 											class="mt-1 block min-w-0 max-w-full appearance-none w-full border border-[#1e1a15]/25 bg-white px-3 py-2.5 text-sm focus:border-[#966a0b] focus:outline-none"
 										/>
-										{#if !calc[pkg.name].date}
-											<p class="mt-1 text-xs text-[#1e1a15]/55">
-												Saturdays in July-September are peak season: {fmtMoney(peakOf(pkg.normalPrice))} instead of {fmtMoney(pkg.normalPrice)}.
-											</p>
-										{:else}
+										{#if calc[pkg.name].date}
 											<p class="mt-1 text-xs {isPeakDate(calc[pkg.name].date) ? 'font-semibold text-[#966a0b]' : 'text-[#1e1a15]/55'}">
 												{isPeakDate(calc[pkg.name].date)
 													? `Peak season date: package is ${fmtMoney(peakOf(pkg.normalPrice))} (Saturdays, Jul-Sep)`
@@ -538,14 +534,4 @@
 		</div>
 	</section>
 
-	<!-- Dry hire reminder -->
-	<section class="chapter-dark px-5 py-16 text-center md:py-20">
-		<p class="eyebrow text-[#e6de7a]">You bring the drinks. We bring the bar.</p>
-		<h2 class="display mt-3 text-4xl leading-none md:text-5xl">No bar markup. Ever.</h2>
-		<p class="mx-auto mt-4 max-w-xl leading-7 text-[#f4f1ea]/75">
-			You buy your drinks at cost - we bring the 1932 truck, the taps and the bartenders. Questions about
-			kegs, cocktails or permits? <a href="/faq" class="text-[#e6de7a] underline underline-offset-4">Read the FAQ</a> or call
-			<a href="tel:+12505892665" data-track-location="pricing_cta" class="text-[#e6de7a] underline underline-offset-4">250-589-2665</a>.
-		</p>
-	</section>
 </div>

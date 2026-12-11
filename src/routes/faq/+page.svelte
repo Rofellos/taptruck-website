@@ -94,15 +94,15 @@
 	</section>
 
 	<!-- Closing CTA -->
-	<section class="chapter-dark px-5 py-16 text-center md:py-20">
-		<p class="eyebrow text-[#e6de7a]">Still have questions?</p>
-		<h2 class="display mt-3 text-4xl leading-none md:text-5xl">We're happy to help.</h2>
-		<p class="mx-auto mt-4 max-w-xl leading-7 text-[#f4f1ea]/75">
+	<section class="border-t border-[#1e1a15]/15 px-5 py-16 text-center md:py-20">
+		<p class="section-label centered">Still have questions?</p>
+		<h2 class="display text-4xl leading-none md:text-5xl">We're happy to help.</h2>
+		<p class="mx-auto mt-4 max-w-xl leading-7 text-[#1e1a15]/75">
 			Serving Victoria to Campbell River and everywhere in between - and the Lower Mainland too.
 		</p>
 		<div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-			<a href="/pricing" class="cta-light">Build your quote</a>
-			<a href="tel:+12505892665" data-track-location="faq_cta" class="cta-ghost">Call 250-589-2665</a>
+			<a href="/pricing" class="cta-dark">Build your quote</a>
+			<a href="tel:+12505892665" data-track-location="faq_cta" class="condensed inline-flex items-center justify-center border border-[#1e1a15]/40 px-7 py-4 text-sm font-semibold uppercase tracking-[0.15em] transition hover:border-[#1e1a15]">Call 250-589-2665</a>
 		</div>
 	</section>
 </div>

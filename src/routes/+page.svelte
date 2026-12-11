@@ -25,16 +25,16 @@
 
 	const drinks = [
 		{
-			title: 'Beer & cider',
-			body: 'Have your kegs cold and ready to pour at the venue. We hook them up, balance the lines and pour every glass. Not sure where to start? We love pointing people to Island breweries.'
-		},
-		{
 			title: 'Cocktails',
 			body: 'Simply supply the spirits. We bring every other ingredient - mixers, syrups and fresh garnishes - mix your cocktails fresh on site before the festivities begin, then pour them straight from the tap.'
 		},
 		{
-			title: 'Wine & bubbly',
-			body: 'Every wedding package includes bottled wine and bubbly service from our side bar, so the toast is covered too.'
+			title: 'Beer & cider',
+			body: 'Have your kegs cold and ready to pour at the venue. We hook them up, balance the lines and pour every glass. Not sure where to start? We love pointing people to Island breweries.'
+		},
+		{
+			title: 'Wine',
+			body: 'Every wedding package includes bottled wine service from our side bar, so the toast is covered too.'
 		},
 		{
 			title: 'Everyone else',

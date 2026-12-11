@@ -90,7 +90,7 @@
 						drinks and instantly lifts the atmosphere of any event.
 					</p>
 					<p>
-						From local craft beer and wine to cocktails and non-alcoholic options, we help create an
+						From cocktails on tap to local craft beer, wine and non-alcoholic options, we help create an
 						experience that feels seamless, memorable and uniquely yours.
 					</p>
 				</div>

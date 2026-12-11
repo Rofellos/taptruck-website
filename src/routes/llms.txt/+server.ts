@@ -32,7 +32,7 @@ export function GET() {
 - Based in: Esquimalt, BC, Canada
 - Instagram: https://www.instagram.com/taptruckvi
 - Fully self-contained: no power or water hookups needed.
-- Pours craft beer, cider, sparkling wine, cocktails on tap (client supplies spirits; Tap Truck brings mixers, syrups and garnishes and mixes on site), nitro cold brew, Italian sodas and non-alcoholic options.
+- Pours cocktails on tap (client supplies spirits; Tap Truck brings mixers, syrups and garnishes and mixes on site), craft beer, cider, nitro cold brew, Italian sodas and non-alcoholic options.
 
 ## Pages
 
