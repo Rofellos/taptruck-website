@@ -34,7 +34,7 @@
 		},
 		{
 			title: 'Wine & bubbly',
-			body: 'Wine and bubbly are poured by the bottle from our side bar, not on tap. Bottled service is included in every wedding package, so the toast is covered too.'
+			body: 'Every wedding package includes bottled wine and bubbly service from our side bar, so the toast is covered too. Found kegged bubbly? If you can source the kegs, we can pour it on tap.'
 		},
 		{
 			title: 'Everyone else',

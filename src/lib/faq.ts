@@ -56,7 +56,11 @@ export const faqGroups = [
 			},
 			{
 				q: 'What can go on tap?',
-				a: 'Cocktails, craft beer, cider, kombucha, nitro cold brew, Italian sodas and other non-alcoholic options. Wine and bubbly aren\u2019t poured on tap - our wedding packages include bottled wine and bubbly service from the side bar instead. We love showcasing Vancouver Island breweries and producers, and we’re happy to point you to our favourites.'
+				a: 'Cocktails, craft beer, cider, kombucha, nitro cold brew, Italian sodas and other non-alcoholic options. Bubbly can go on tap too if you can source it in a keg. Wine isn\u2019t poured on tap - our wedding packages include bottled wine and bubbly service from the side bar instead. We love showcasing Vancouver Island breweries and producers, and we’re happy to point you to our favourites.'
+			},
+			{
+				q: 'Can you pour bubbly on tap?',
+				a: 'Yes, if you can get it in a keg. Kegged sparkling wine depends heavily on what suppliers have available, so it isn\u2019t always an option - but if you can source the kegs, we\u2019ll pour it. Otherwise, our wedding packages include bottled wine and bubbly service from the side bar.'
 			},
 			{
 				q: 'How do cocktails on tap work?',
