@@ -31,7 +31,7 @@ export const faqGroups = [
 			},
 			{
 				q: 'What’s included in every package?',
-				a: 'Full truck setup and breakdown, all tap equipment and dispensing hardware, ice and cooling for the kegs, bar tools, towels and serving essentials, a full side bar for service, licensed bartenders, and the first ' + FREE_KM + ' km of travel. Wedding packages also include bottled wine service.'
+				a: 'Full truck setup and breakdown, all tap equipment and dispensing hardware, ice and cooling for the kegs, bar tools, towels and serving essentials, a full side bar for service, licensed bartenders, and the first ' + FREE_KM + ' km of travel. Wedding packages also include bottled wine and bubbly service from the side bar.'
 			},
 			{
 				q: 'Does the truck need power or water hookups?',
@@ -56,7 +56,7 @@ export const faqGroups = [
 			},
 			{
 				q: 'What can go on tap?',
-				a: 'Cocktails, craft beer, cider, kombucha, nitro cold brew, Italian sodas and other non-alcoholic options. We love showcasing Vancouver Island breweries and producers, and we’re happy to point you to our favourites.'
+				a: 'Cocktails, craft beer, cider, kombucha, nitro cold brew, Italian sodas and other non-alcoholic options. Wine and bubbly aren\u2019t poured on tap - our wedding packages include bottled wine and bubbly service from the side bar instead. We love showcasing Vancouver Island breweries and producers, and we’re happy to point you to our favourites.'
 			},
 			{
 				q: 'How do cocktails on tap work?',

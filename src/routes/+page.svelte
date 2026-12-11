@@ -33,8 +33,8 @@
 			body: 'Have your kegs cold and ready to pour at the venue. We hook them up, balance the lines and pour every glass. Not sure where to start? We love pointing people to Island breweries.'
 		},
 		{
-			title: 'Wine',
-			body: 'Every wedding package includes bottled wine service from our side bar, so the toast is covered too.'
+			title: 'Wine & bubbly',
+			body: 'Wine and bubbly are poured by the bottle from our side bar, not on tap. Bottled service is included in every wedding package, so the toast is covered too.'
 		},
 		{
 			title: 'Everyone else',

@@ -33,6 +33,7 @@ export function GET() {
 - Instagram: https://www.instagram.com/taptruckvi
 - Fully self-contained: no power or water hookups needed.
 - Pours cocktails on tap (client supplies spirits; Tap Truck brings mixers, syrups and garnishes and mixes on site), craft beer, cider, nitro cold brew, Italian sodas and non-alcoholic options.
+- Wine and bubbly are not served on tap. Wedding packages include bottled wine and bubbly service from the side bar.
 
 ## Pages
 
