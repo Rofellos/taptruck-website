@@ -46,7 +46,7 @@ import { trackEvent } from '$lib/utils/analytics';
 
 <footer class="vintage relative overflow-hidden bg-[#1e1a15] text-[#f4f1ea]">
 	<div class="grain"></div>
-	<div class="relative z-[2] mx-auto max-w-6xl px-5 pb-24 pt-14 md:px-10 md:pt-16 lg:pb-12">
+	<div class="relative z-[2] mx-auto max-w-6xl px-5 pb-10 pt-14 md:px-10 md:pt-16 lg:pb-12">
 		<!-- Brand + CTA -->
 		<div class="flex flex-col gap-6 border-b border-[#f4f1ea]/15 pb-10 md:flex-row md:items-end md:justify-between">
 			<div>
