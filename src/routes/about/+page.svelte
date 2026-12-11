@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { reveal } from '$lib/actions/reveal';
-	import '$lib/styles/vintage.css';
 
 	const img = (name: string) => ({
 		src: `/landing/${name}-900.jpg`,
@@ -24,9 +23,6 @@
 </script>
 
 <svelte:head>
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-	<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet" />
 	<title>About Tap Truck VI | Vintage Mobile Bar Vancouver Island</title>
 	<meta
 		name="description"
@@ -155,7 +151,7 @@
 		<div class="grain"></div>
 		<div use:reveal class="relative z-[2] mx-auto max-w-2xl">
 			<p class="eyebrow text-[#e6de7a]">Weddings &middot; Parties &middot; Corporate</p>
-			<h2 class="display mt-3 text-5xl leading-none lg:text-6xl">Let's make it one to remember.</h2>
+			<h2 class="display mt-3 text-[clamp(2.25rem,11vw,3rem)] leading-none lg:text-6xl">Let's make it one to remember.</h2>
 			<p class="mt-5 text-white/80">
 				Elevated, approachable and memorable - built for events where atmosphere matters.
 			</p>

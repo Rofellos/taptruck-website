@@ -1,7 +1,10 @@
-<script lang="ts">
-</script>
+<svelte:head>
+	<title>Privacy Policy | Tap Truck Vancouver Island</title>
+	<meta name="description" content="How Tap Truck Vancouver Island collects, uses and protects your information." />
+	<link rel="canonical" href="https://taptruckvi.ca/privacy" />
+</svelte:head>
 
-<section class="pt-10 bg-bg text-fg">
+<section class="bg-bg pt-16 text-fg">
 	<div class="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
 		<h1 class="text-4xl font-bold tracking-tight sm:text-5xl">
 			Privacy Policy

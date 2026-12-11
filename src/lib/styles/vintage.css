@@ -99,7 +99,7 @@
 	color: white;
 }
 .vintage .caption-title {
-	font-size: 2.4rem;
+	font-size: clamp(2rem, 10.5vw, 2.4rem);
 	line-height: 0.98;
 }
 .vintage .caption-line {
@@ -160,10 +160,10 @@
 		align-self: stretch;
 	}
 	.vintage .caption-title {
-		font-size: 4rem;
+		font-size: clamp(3rem, 4.2vw, 4rem);
 	}
 	.vintage .chapter-body {
-		padding: 5rem 4.5rem;
+		padding: 5rem clamp(2.5rem, 5vw, 4.5rem);
 		max-width: 40rem;
 	}
 	.vintage .section-label {

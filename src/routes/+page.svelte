@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { reveal } from '$lib/actions/reveal';
-	import '$lib/styles/vintage.css';
 	import { weddingPackages, privatePackages, FREE_KM } from '$lib/pricing';
 
 	// Film photos live in /static/landing as <name>-900.jpg and <name>-1800.jpg
@@ -97,6 +96,8 @@
 			"Vancouver Island's vintage 1932 mobile bar tap truck for weddings, private events, and corporate functions across Victoria BC, Nanaimo, the Cowichan Valley and all of Vancouver Island.",
 		url: 'https://taptruckvi.ca',
 		telephone: '+1-250-589-2665',
+		email: 'info@taptruckvi.ca',
+		address: { '@type': 'PostalAddress', addressLocality: 'Esquimalt', addressRegion: 'BC', addressCountry: 'CA' },
 		image: 'https://taptruckvi.ca/landing/flowers-1800.jpg',
 		logo: 'https://taptruckvi.ca/badge_final.png',
 		priceRange: '$$',
@@ -122,9 +123,6 @@
 </script>
 
 <svelte:head>
-	<link rel="preconnect" href="https://fonts.googleapis.com" />
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
-	<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet" />
 	<title>Tap Truck VI | Mobile Bar Victoria BC | Weddings & Events Vancouver Island</title>
 	<meta
 		name="description"
@@ -172,7 +170,7 @@
 
 		<div class="relative z-[2] mx-auto w-full max-w-6xl px-5 pb-28 pt-32 md:px-10 lg:pb-32">
 			<p class="eyebrow text-white/80">Mobile tap bar &middot; Vancouver Island</p>
-			<h1 class="display mt-4 text-[3.25rem] leading-[0.95] md:text-7xl lg:text-8xl">
+			<h1 class="display mt-4 text-[clamp(2.4rem,12.5vw,3.25rem)] leading-[0.95] md:text-7xl lg:text-8xl">
 				A bar worth<br />gathering around.
 			</h1>
 			<p class="mt-5 max-w-md text-base leading-7 text-white/85 md:text-lg">
@@ -207,7 +205,7 @@
 			{@render more('drinks', 'How it works for each drink')}
 			<div id="more-drinks" class="expand" class:is-open={!collapsed('drinks')} inert={collapsed('drinks')}>
 				<div class="overflow-hidden">
-					<div class="mt-6 grid gap-px overflow-hidden border border-[#1e1a15] bg-[#1e1a15] sm:grid-cols-2">
+					<div class="mt-6 grid gap-px overflow-hidden border border-[#1e1a15] bg-[#1e1a15] sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
 						{#each drinks as d, i}
 							<article class="bg-[#f4f1ea] p-5 lg:p-6">
 								<p class="condensed text-sm font-semibold tracking-[0.2em] text-[#966a0b]">0{i + 1}</p>
@@ -411,7 +409,7 @@
 		<div class="grain"></div>
 		<div use:reveal class="relative z-[2] mx-auto max-w-2xl">
 			<p class="eyebrow text-[#e6de7a]">Now booking 2027</p>
-			<h2 class="display mt-3 text-5xl leading-none lg:text-6xl">Let's pour something memorable.</h2>
+			<h2 class="display mt-3 text-[clamp(2.25rem,11vw,3rem)] leading-none lg:text-6xl">Let's pour something memorable.</h2>
 			<p class="mt-5 text-white/80">Summer Saturdays go fast. Build your quote in a couple of minutes, or give us a call.</p>
 			<div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
 				<a href="/pricing" class="cta-light">Build your quote</a>

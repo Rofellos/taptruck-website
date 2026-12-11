@@ -1,5 +1,6 @@
 <script lang="ts">
   import '../app.css';
+  import '$lib/styles/vintage.css';
   import Nav from '$lib/components/Nav.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import CookieBanner from '$lib/components/CookieBanner.svelte';
@@ -40,6 +41,13 @@
 </script>
 
 <svelte:head>
+  <meta property="og:site_name" content="Tap Truck Vancouver Island" />
+  <meta property="og:locale" content="en_CA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Site fonts: Oswald (headings) + Yellowtail (script accents) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet" />
   <!-- CLOUDFLARE TURNSTILE -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> 
 </svelte:head>

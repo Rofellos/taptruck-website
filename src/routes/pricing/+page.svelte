@@ -174,7 +174,7 @@
 		provider: {
 			'@type': 'LocalBusiness',
 			name: 'Tap Truck Vancouver Island Inc.',
-			url: 'https://www.taptruckvi.ca'
+			url: 'https://taptruckvi.ca'
 		},
 		hasOfferCatalog: {
 			'@type': 'OfferCatalog',
@@ -206,18 +206,41 @@
 		name="description"
 		content="Tap Truck VI pricing & booking: wedding packages from $1,600 and private event packages from $900 (+GST). Peak-season rates apply to Saturdays, July-September. Build your exact quote and request to book right on this page."
 	/>
+	<meta property="og:title" content="Pricing & Booking | Tap Truck Vancouver Island" />
+	<meta property="og:description" content="Mobile bar packages for weddings and private events on Vancouver Island. Build your exact quote and request to book." />
+	<meta property="og:image" content="https://taptruckvi.ca/landing/flowers-1800.jpg" />
+	<link rel="canonical" href="https://taptruckvi.ca/pricing" />
 	{@html `<script type="application/ld+json">${JSON.stringify(offerSchema)}<\/script>`}
 </svelte:head>
 
-<section class="bg-bg text-fg">
-	<div class="mx-auto max-w-7xl px-3 sm:px-4 pt-36 pb-20">
+<div class="vintage bg-[#f4f1ea] text-[#1e1a15]">
+	<!-- Header -->
+	<section class="relative overflow-hidden bg-black text-white">
+		<img
+			src="/landing/flowers-900.jpg"
+			srcset="/landing/flowers-900.jpg 900w, /landing/flowers-1800.jpg 1800w"
+			sizes="100vw"
+			alt=""
+			class="absolute inset-0 h-full w-full object-cover object-[50%_55%] opacity-45"
+		/>
+		<div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/40"></div>
+		<div class="grain"></div>
+		<div class="relative z-[2] mx-auto max-w-4xl px-5 pb-14 pt-36 text-center md:px-10 md:pb-16 md:pt-44">
+			<p class="eyebrow text-[#e6de7a]">Pricing & booking</p>
+			<h1 class="display mt-3 text-[clamp(2.25rem,11vw,3rem)] leading-none md:text-6xl lg:text-7xl">Choose your pour.</h1>
+			<p class="script mt-3 text-3xl text-[#e6de7a]">Honest pricing, up front.</p>
+			<p class="mx-auto mt-5 max-w-xl leading-7 text-white/80">
+				Pick your event type, choose a package and build your exact quote - then request to book, all
+				in one place.
+			</p>
+			<p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-white/60">
+				Prices + GST. First {FREE_KM} km of travel from Esquimalt included. Saturdays in July-September
+				carry a {Math.round((PEAK_MULTIPLIER - 1) * 100)}% peak-season rate.
+			</p>
+		</div>
+	</section>
 
-		<!--
-			Crawler / AI-readable package data. Visually hidden (sr-only) but always
-			present in the static HTML, so search engines, AI assistants, and screen
-			readers receive full pricing and inclusions without any interaction.
-			The visible interactive cards below are unchanged for sighted users.
-		-->
+	<section class="mx-auto max-w-7xl px-4 pb-20 pt-12 md:px-8 md:pt-16">
 		<div class="sr-only">
 			<h2>Tap Truck VI Pricing</h2>
 			<p>
@@ -258,146 +281,74 @@
 			</ul>
 		</div>
 
-		<!-- Header -->
-		<div class="mx-auto max-w-3xl text-center">
-			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-[rgb(var(--brand-accent))]">
-				Pricing & Booking
-			</p>
-			<h1 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-				Simple, transparent pricing
-			</h1>
-			<p class="mt-6 text-base leading-7 text-fg/75 sm:text-lg">
-				Select the package category that best matches your event, build your quote, and
-				request to book — all in one place.
-			</p>
-			<p class="mt-4 text-sm leading-6 text-fg/55">
-				All packages include the first {FREE_KM} km of travel from our Esquimalt base. Peak-season
-				dates (Saturdays, July-September) carry a
-				{Math.round((PEAK_MULTIPLIER - 1) * 100)}% seasonal rate.
-			</p>
+		<!-- Event type toggle -->
+		<div id="choose-package" class="mx-auto grid max-w-3xl scroll-mt-28 gap-4 sm:grid-cols-2">
+			{#each [
+				{ key: 'wedding', tag: 'Grand & celebratory', title: 'Large events', body: 'Full-service packages for weddings, corporate events, festivals and other large gatherings.' },
+				{ key: 'private', tag: 'Relaxed & intimate', title: 'Small events', body: 'Flexible options for backyard parties, birthdays, get-togethers and smaller celebrations.' }
+			] as cat}
+				<button
+					type="button"
+					aria-pressed={selected === cat.key}
+					on:click={() => (selected = selected === cat.key ? null : (cat.key as 'wedding' | 'private'))}
+					class="p-5 text-left transition md:p-6 {selected === cat.key
+						? 'border-4 border-double border-[#1e1a15] bg-white'
+						: 'border border-[#1e1a15]/25 bg-transparent hover:border-[#1e1a15]/60'}"
+				>
+					<div class="flex items-start justify-between gap-3">
+						<div>
+							<p class="eyebrow text-[#966a0b]">{cat.tag}</p>
+							<h2 class="display mt-2 text-3xl leading-none">{cat.title}</h2>
+							<p class="mt-3 text-sm leading-6 text-[#1e1a15]/70">{cat.body}</p>
+						</div>
+						<span class="mt-1 shrink-0 text-2xl leading-none text-[#966a0b] transition-transform duration-300 {selected === cat.key ? 'rotate-45' : ''}" aria-hidden="true">+</span>
+					</div>
+				</button>
+			{/each}
 		</div>
 
-		<!-- How it works / dry-hire benefit band -->
-		<!-- <div class="mx-auto mt-12 max-w-3xl rounded-3xl border border-[rgb(var(--brand-accent))]/25 bg-[rgb(var(--brand-secondary))]/15 px-6 py-8 text-center sm:px-10">
-			<p class="text-sm font-semibold uppercase tracking-[0.2em] text-[rgb(var(--brand-accent))]">
-				You bring the drinks, we bring the bar
-			</p>
-			<h2 class="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-				Buy exactly what you love - no markup
-			</h2>
-			<p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-fg/75">
-				You supply your own kegs, so you choose every pouring from the taps — and pay keg prices, not bar prices. In BC you can order kegs through the liquor store, and we bring the 1932 tap truck, the full tap system, the gear, and your licensed bartenders to pour it all.
-			</p>
-			<p class="mx-auto mt-4 max-w-2xl text-sm leading-6 text-fg/60">
-				Not sure how much to buy or how the permit works? We'll guide you through it — and we
-				can handle the Special Event Permit for you as an add-on.
-			</p>
-		</div> -->
-
-		<!-- Toggle cards -->
-		<div id="choose-package" class="mx-auto mt-12 grid max-w-3xl scroll-mt-28 gap-4 sm:grid-cols-2">
-
-			<!-- Wedding card -->
-			<button
-				type="button"
-				on:click={() => (selected = selected === 'wedding' ? null : 'wedding')}
-				class="rounded-3xl border p-6 text-left transition hover:-translate-y-1 hover:shadow-lg
-					{selected === 'wedding'
-					? 'border-[rgb(var(--brand-accent))] bg-[rgb(var(--brand-secondary))]/20'
-					: 'border-fg/10 bg-white/70'}"
-			>
-				<div class="flex items-start justify-between gap-3">
-					<div>
-						<p class="text-sm font-semibold uppercase tracking-[0.2em] text-[rgb(var(--brand-accent))]">
-							Grand & Celebratory
-						</p>
-						<h2 class="mt-3 text-2xl font-bold">Large Events</h2>
-						<p class="mt-2 text-sm leading-6 text-fg/70">
-							Full-service packages built for weddings, corporate events, festivals, and other large gatherings — longer timelines and a polished guest experience.
-						</p>
-					</div>
-					<span class="mt-1 shrink-0 text-lg text-[rgb(var(--brand-accent))] transition-transform duration-200 {selected === 'wedding' ? 'rotate-180' : ''}">
-						↓
-					</span>
-				</div>
-			</button>
-
-			<!-- Private Events card -->
-			<button
-				type="button"
-				on:click={() => (selected = selected === 'private' ? null : 'private')}
-				class="rounded-3xl border p-6 text-left transition hover:-translate-y-1 hover:shadow-lg
-					{selected === 'private'
-					? 'border-[rgb(var(--brand-accent))] bg-[rgb(var(--brand-secondary))]/20'
-					: 'border-fg/10 bg-white/70'}"
-			>
-				<div class="flex items-start justify-between gap-3">
-					<div>
-						<p class="text-sm font-semibold uppercase tracking-[0.2em] text-[rgb(var(--brand-accent))]">
-							Relaxed & Intimate
-						</p>
-						<h2 class="mt-3 text-2xl font-bold">Small Events</h2>
-						<p class="mt-2 text-sm leading-6 text-fg/70">
-							Flexible options for backyard parties, intimate get-togethers, birthdays, and smaller celebrations.
-						</p>
-					</div>
-					<span class="mt-1 shrink-0 text-lg text-[rgb(var(--brand-accent))] transition-transform duration-200 {selected === 'private' ? 'rotate-180' : ''}">
-						↓
-					</span>
-				</div>
-			</button>
-		</div>
-
-		<!-- Packages (shown when a category is selected) -->
+		<!-- Packages -->
 		{#if selected}
 			<div transition:slide={{ duration: 300 }} class="mt-12">
-				<div class="mb-8 text-center">
-					<h2 class="text-3xl font-bold tracking-tight sm:text-4xl">
-						{selected === 'wedding' ? 'Large Event Packages' : 'Small Event Packages'}
-					</h2>
-				</div>
+				<p class="section-label centered text-center">
+					{selected === 'wedding' ? 'Large event packages' : 'Small event packages'}
+				</p>
 
-				<div class="grid gap-6 items-start {selected === 'wedding' ? 'xl:grid-cols-3' : 'xl:grid-cols-2'}">
+				<div class="mt-8 grid items-start gap-6 {selected === 'wedding' ? 'lg:grid-cols-3' : 'md:grid-cols-2 lg:mx-auto lg:max-w-4xl'}">
 					{#each packages as pkg}
-						<article class="relative flex min-w-0 flex-col self-start rounded-3xl border bg-white/75 p-4 sm:p-6 shadow-sm
-							{pkg.highlight ? 'border-[rgb(var(--brand-accent))] ring-1 ring-[rgb(var(--brand-accent))]/30' : 'border-fg/10'}"
-						>
-
+						<article class="relative flex min-w-0 flex-col self-start bg-white p-5 md:p-6 {pkg.highlight ? 'border-4 border-double border-[#1e1a15]' : 'border border-[#1e1a15]/25'}">
 							{#if pkg.highlight}
-								<div class="absolute -top-3 left-6">
-									<span class="rounded-full bg-[rgb(var(--brand-accent))] px-3 py-1 text-xs font-semibold text-white">
-										Most popular
-									</span>
-								</div>
+								<span class="condensed absolute -top-3 left-5 bg-[#1e1a15] px-3 py-1 text-xs font-semibold uppercase tracking-[0.15em] text-[#e6de7a]">Most popular</span>
 							{/if}
 
-							<h3 class="min-h-[2rem] text-2xl font-bold text-[rgb(var(--brand-primary))]">{pkg.name}</h3>
+							<h3 class="script text-[2rem] leading-tight">{pkg.name}</h3>
+							<p class="mt-1 text-sm leading-6 text-[#1e1a15]/65">{pkg.snippet}</p>
 
-							<p class="min-h-[2.5rem] mt-1 text-sm leading-5 text-fg/60 italic">{pkg.snippet}</p>
-
-							<p class="mt-2 text-lg font-semibold text-[rgb(var(--brand-accent))]">
-								{fmtMoney(pkg.normalPrice)} + GST
-							</p>
-							<p class="text-xs text-fg/50">
+							<div class="mt-4 flex items-baseline gap-2 border-t border-dashed border-[#1e1a15]/30 pt-4">
+								<p class="display text-4xl">{fmtMoney(pkg.normalPrice)}</p>
+								<p class="text-sm text-[#1e1a15]/60">+ GST</p>
+							</div>
+							<p class="mt-1 text-xs text-[#1e1a15]/55">
 								Peak season (Saturdays, Jul-Sep): {fmtMoney(peakOf(pkg.normalPrice))} + GST
 							</p>
 
-							<!-- Inclusions dropdown toggle -->
+							<!-- Inclusions -->
 							<button
 								type="button"
 								on:click={() => togglePackage(pkg.name)}
-								class="mt-5 flex w-full items-center justify-between rounded-2xl border border-fg/10 bg-fg/5 px-4 py-3 text-sm font-semibold text-[rgb(var(--brand-primary))] transition hover:bg-fg/10"
+								aria-expanded={expandedPackage === pkg.name}
+								class="condensed mt-5 flex w-full items-center justify-between border border-[#1e1a15]/25 px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] transition hover:border-[#1e1a15]"
 							>
 								<span>What's included</span>
-								<span class="text-[rgb(var(--brand-accent))] transition-transform duration-200 {expandedPackage === pkg.name ? 'rotate-180' : ''}">↓</span>
+								<span class="text-xl leading-none text-[#966a0b] transition-transform duration-300 {expandedPackage === pkg.name ? 'rotate-45' : ''}" aria-hidden="true">+</span>
 							</button>
 
 							{#if expandedPackage === pkg.name}
 								<div transition:slide={{ duration: 250 }}>
-									<ul class="mt-3 space-y-2.5 text-sm leading-6 text-fg/75">
+									<ul class="mt-3 space-y-2 text-sm leading-6 text-[#1e1a15]/80">
 										{#each pkg.items as item}
 											<li class="flex gap-3">
-												<span class="mt-1 shrink-0 text-[rgb(var(--brand-accent))]">✓</span>
+												<span class="mt-0.5 shrink-0 text-[#966a0b]" aria-hidden="true">&#9670;</span>
 												<span>{item}</span>
 											</li>
 										{/each}
@@ -405,36 +356,33 @@
 								</div>
 							{/if}
 
-							<!-- Price calculator toggle -->
+							<!-- Quote builder -->
 							<button
 								type="button"
 								on:click={() => toggleCalc(pkg.name)}
-								class="mt-3 flex w-full items-center justify-between rounded-2xl border border-[rgb(var(--brand-accent))]/40 bg-[rgb(var(--brand-accent))]/10 px-4 py-3 text-sm font-semibold text-[rgb(var(--brand-accent))] transition hover:bg-[rgb(var(--brand-accent))]/20"
+								aria-expanded={calcOpen === pkg.name}
+								class="condensed mt-3 flex w-full items-center justify-between bg-[#1e1a15] px-4 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-[#f4f1ea] transition hover:bg-[#966a0b]"
 							>
 								<span>Build my quote & book</span>
-								<span class="transition-transform duration-200 {calcOpen === pkg.name ? 'rotate-180' : ''}">↓</span>
+								<span class="text-xl leading-none transition-transform duration-300 {calcOpen === pkg.name ? 'rotate-45' : ''}" aria-hidden="true">+</span>
 							</button>
 
 							{#if calcOpen === pkg.name && calc[pkg.name]}
-								<div transition:slide={{ duration: 250 }} class="mt-4 min-w-0 space-y-4 rounded-2xl border border-fg/10 bg-fg/5 p-4">
-
+								<div transition:slide={{ duration: 250 }} class="mt-4 min-w-0 space-y-5 border border-[#1e1a15]/15 bg-[#f4f1ea] p-4">
 									<div class="min-w-0">
-										<label class="text-xs font-semibold uppercase tracking-wide text-fg/60" for="date-{pkg.name}">
-											Event date
-										</label>
+										<label class="condensed text-xs font-semibold uppercase tracking-[0.15em] text-[#1e1a15]/65" for="date-{pkg.name}">Event date</label>
 										<input
 											id="date-{pkg.name}"
 											type="date"
 											bind:value={calc[pkg.name].date}
-											class="mt-1 block w-full max-width:100% textfield appearance-none rounded-xl max-w-full min-w-0 border border-fg/15 bg-white px-3 py-2 text-sm"
+											class="mt-1 block min-w-0 max-w-full appearance-none w-full border border-[#1e1a15]/25 bg-white px-3 py-2.5 text-sm focus:border-[#966a0b] focus:outline-none"
 										/>
 										{#if !calc[pkg.name].date}
-											<p class="mt-1 text-xs text-fg/50">
+											<p class="mt-1 text-xs text-[#1e1a15]/55">
 												Saturdays in July-September are peak season: {fmtMoney(peakOf(pkg.normalPrice))} instead of {fmtMoney(pkg.normalPrice)}.
 											</p>
-										{/if}
-										{#if calc[pkg.name].date}
-											<p class="mt-1 text-xs {isPeakDate(calc[pkg.name].date) ? 'font-semibold text-[rgb(var(--brand-accent))]' : 'text-fg/50'}">
+										{:else}
+											<p class="mt-1 text-xs {isPeakDate(calc[pkg.name].date) ? 'font-semibold text-[#966a0b]' : 'text-[#1e1a15]/55'}">
 												{isPeakDate(calc[pkg.name].date)
 													? `Peak season date: package is ${fmtMoney(peakOf(pkg.normalPrice))} (Saturdays, Jul-Sep)`
 													: `Off-peak date: package is ${fmtMoney(pkg.normalPrice)}`}
@@ -444,14 +392,8 @@
 
 									{#if pkg.taps === 2}
 										<div>
-											<label class="text-xs font-semibold uppercase tracking-wide text-fg/60" for="taps-{pkg.name}">
-												Extra tap lines ({fmtMoney(TAP_LINE_RATE)} each)
-											</label>
-											<select
-												id="taps-{pkg.name}"
-												bind:value={calc[pkg.name].extraTaps}
-												class="mt-1 w-full rounded-xl border border-fg/15 bg-white px-3 py-2 text-sm"
-											>
+											<label class="condensed text-xs font-semibold uppercase tracking-[0.15em] text-[#1e1a15]/65" for="taps-{pkg.name}">Extra tap lines ({fmtMoney(TAP_LINE_RATE)} each)</label>
+											<select id="taps-{pkg.name}" bind:value={calc[pkg.name].extraTaps} class="mt-1 w-full border border-[#1e1a15]/25 bg-white px-3 py-2.5 text-sm focus:border-[#966a0b] focus:outline-none">
 												<option value={0}>None (2 taps)</option>
 												<option value={1}>+1 (3 taps)</option>
 												<option value={2}>+2 (4 taps)</option>
@@ -461,57 +403,42 @@
 
 									<div class="grid grid-cols-2 gap-3">
 										<div>
-											<label class="text-xs font-semibold uppercase tracking-wide text-fg/60" for="hours-{pkg.name}">
-												Extra hours ({fmtMoney(pkg.hourRate)}/hr):
-											</label>
-											<select
-												id="hours-{pkg.name}"
-												bind:value={calc[pkg.name].extraHours}
-												class="mt-1 w-full rounded-xl border border-fg/15 bg-white px-3 py-2 text-sm"
-											>
+											<label class="condensed text-xs font-semibold uppercase tracking-[0.15em] text-[#1e1a15]/65" for="hours-{pkg.name}">Extra hours ({fmtMoney(pkg.hourRate)}/hr)</label>
+											<select id="hours-{pkg.name}" bind:value={calc[pkg.name].extraHours} class="mt-1 w-full border border-[#1e1a15]/25 bg-white px-3 py-2.5 text-sm focus:border-[#966a0b] focus:outline-none">
 												{#each [0, 1, 2, 3, 4, 5] as n}
 													<option value={n}>{n === 0 ? 'None' : n}</option>
 												{/each}
 											</select>
 										</div>
 										<fieldset>
-											<legend class="text-xs font-semibold uppercase tracking-wide text-fg/60">
-												Extra bartender:
-											</legend>
-											<div class="mt-1 space-y-1.5 text-sm">
+											<legend class="condensed text-xs font-semibold uppercase tracking-[0.15em] text-[#1e1a15]/65">Extra bartender</legend>
+											<div class="mt-1.5 space-y-1.5 text-sm">
 												<label class="flex items-center gap-2">
-													<input type="radio" name="bartenders-{pkg.name}" value={0} bind:group={calc[pkg.name].extraBartenders} class="h-4 w-4" />
+													<input type="radio" name="bartenders-{pkg.name}" value={0} bind:group={calc[pkg.name].extraBartenders} class="h-4 w-4 accent-[#1e1a15]" />
 													None
 												</label>
 												<label class="flex items-center gap-2">
-													<input type="radio" name="bartenders-{pkg.name}" value={1} bind:group={calc[pkg.name].extraBartenders} class="h-4 w-4" />
+													<input type="radio" name="bartenders-{pkg.name}" value={1} bind:group={calc[pkg.name].extraBartenders} class="h-4 w-4 accent-[#1e1a15]" />
 													+1 ({fmtMoney(BARTENDER_RATE)})
 												</label>
 											</div>
 										</fieldset>
 									</div>
+
 									{#if pkg.name !== 'Tap Truck Premium'}
 										<label class="flex items-center gap-2 text-sm">
-											<input type="checkbox" bind:checked={calc[pkg.name].cocktail} class="h-4 w-4 rounded border-fg/30" />
+											<input type="checkbox" bind:checked={calc[pkg.name].cocktail} class="h-4 w-4 accent-[#1e1a15]" />
 											Add a prebatched cocktail tap ({fmtMoney(COCKTAIL_RATE)})
 										</label>
 									{/if}
 
 									<div>
-										<div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-fg/60">
+										<div class="flex items-center justify-between condensed text-xs font-semibold uppercase tracking-[0.15em] text-[#1e1a15]/65">
 											<label for="km-{pkg.name}">Distance from Esquimalt</label>
 											<span>{calc[pkg.name].km} km</span>
 										</div>
-										<input
-											id="km-{pkg.name}"
-											type="range"
-											min="0"
-											max="500"
-											step="5"
-											bind:value={calc[pkg.name].km}
-											class="mt-2 w-full"
-										/>
-										<p class="mt-1 text-xs text-fg/50">
+										<input id="km-{pkg.name}" type="range" min="0" max="500" step="5" bind:value={calc[pkg.name].km} class="mt-2 w-full accent-[#1e1a15]" />
+										<p class="mt-1 text-xs text-[#1e1a15]/55">
 											First {FREE_KM} km included.
 											{#if calc[pkg.name].km > FREE_KM}
 												{fmtMoney(mileageFee(calc[pkg.name].km))} travel fee ({calc[pkg.name].km - FREE_KM} km beyond the free zone at ${PER_KM_RATE}/km).
@@ -521,21 +448,17 @@
 										</p>
 									</div>
 
-									<div class="rounded-xl bg-[rgb(var(--brand-primary))]/10 px-4 py-3 text-center">
-										<p class="text-xs uppercase tracking-wide text-fg/55">Your estimated price</p>
-										<p class="mt-1 text-2xl font-bold text-[rgb(var(--brand-primary))]">
-											{fmtMoney(calcTotal(pkg, calc[pkg.name]))} <span class="text-sm font-normal text-fg/50">+ GST</span>
+									<div class="bg-[#1e1a15] px-4 py-4 text-center text-[#f4f1ea]">
+										<p class="eyebrow text-[#e6de7a]">Your estimated price</p>
+										<p class="display mt-1 text-4xl">
+											{fmtMoney(calcTotal(pkg, calc[pkg.name]))} <span class="text-sm font-normal normal-case text-[#f4f1ea]/60">+ GST</span>
 										</p>
 									</div>
 
 									<!-- Booking request form: submits the package + calculator selections
 									     straight to our booking inbox. The server recomputes the total
 									     itself rather than trusting the hidden fields below. -->
-									<form
-										method="POST"
-										use:enhance={quoteSubmit(pkg)}
-										class="space-y-3 border-t border-fg/10 pt-4"
-									>
+									<form method="POST" use:enhance={quoteSubmit(pkg)} class="space-y-3 border-t border-[#1e1a15]/15 pt-4">
 										<input type="hidden" name="packageName" value={pkg.name} />
 										<input type="hidden" name="date" value={calc[pkg.name].date} />
 										<input type="hidden" name="extraTaps" value={calc[pkg.name].extraTaps} />
@@ -545,7 +468,7 @@
 										<input type="hidden" name="km" value={calc[pkg.name].km} />
 										<input type="hidden" name="cf-turnstile-response" value={turnstileTokens[pkg.name] ?? ''} />
 
-										<!-- Honeypot — left empty by real visitors, hidden from view -->
+										<!-- Honeypot - left empty by real visitors, hidden from view -->
 										<div class="hidden" aria-hidden="true">
 											<label>
 												Company
@@ -553,53 +476,20 @@
 											</label>
 										</div>
 
-										<p class="text-xs font-semibold uppercase tracking-wide text-fg/60">Your details</p>
-
-										<input
-											type="text"
-											name="name"
-											placeholder="Full name"
-											required
-											class="w-full rounded-xl border border-fg/15 bg-white px-3 py-2 text-sm"
-										/>
-										<input
-											type="email"
-											name="email"
-											placeholder="Email"
-											required
-											class="w-full rounded-xl border border-fg/15 bg-white px-3 py-2 text-sm"
-										/>
-										<input
-											type="tel"
-											name="phone"
-											placeholder="Phone (optional)"
-											class="w-full rounded-xl border border-fg/15 bg-white px-3 py-2 text-sm"
-										/>
-										<input
-											type="text"
-											name="location"
-											placeholder="Event location / venue (optional)"
-											class="w-full rounded-xl border border-fg/15 bg-white px-3 py-2 text-sm"
-										/>
-										<textarea
-											name="details"
-											placeholder="Anything else we should know? (optional)"
-											rows="2"
-											class="w-full rounded-xl border border-fg/15 bg-white px-3 py-2 text-sm"
-										></textarea>
+										<p class="condensed text-xs font-semibold uppercase tracking-[0.15em] text-[#1e1a15]/65">Your details</p>
+										<input type="text" name="name" placeholder="Full name" autocomplete="name" required class="w-full border border-[#1e1a15]/25 bg-white px-3 py-2.5 text-sm focus:border-[#966a0b] focus:outline-none" />
+										<input type="email" name="email" placeholder="Email" autocomplete="email" required class="w-full border border-[#1e1a15]/25 bg-white px-3 py-2.5 text-sm focus:border-[#966a0b] focus:outline-none" />
+										<input type="tel" name="phone" placeholder="Phone (optional)" autocomplete="tel" class="w-full border border-[#1e1a15]/25 bg-white px-3 py-2.5 text-sm focus:border-[#966a0b] focus:outline-none" />
+										<input type="text" name="location" placeholder="Event location / venue (optional)" class="w-full border border-[#1e1a15]/25 bg-white px-3 py-2.5 text-sm focus:border-[#966a0b] focus:outline-none" />
+										<textarea name="details" placeholder="Anything else we should know? (optional)" rows="2" class="w-full border border-[#1e1a15]/25 bg-white px-3 py-2.5 text-sm focus:border-[#966a0b] focus:outline-none"></textarea>
 
 										<Turnstile siteKey={PUBLIC_TURNSTILE_SITE_KEY} bind:token={turnstileTokens[pkg.name]} />
 
 										{#if $page.form?.packageName === pkg.name && $page.form?.message}
-											<p class="text-sm font-medium text-red-600">{$page.form.message}</p>
+											<p class="text-sm font-medium text-red-700">{$page.form.message}</p>
 										{/if}
 
-										<button
-											type="submit"
-											class="inline-flex w-full items-center justify-center rounded-2xl bg-[rgb(var(--brand-accent))] px-4 py-3 text-sm font-semibold text-white transition hover:opacity-90"
-										>
-											Submit request
-										</button>
+										<button type="submit" class="cta-dark w-full">Submit request</button>
 									</form>
 								</div>
 							{/if}
@@ -609,37 +499,35 @@
 			</div>
 		{/if}
 
-		<!-- Add-ons section — always visible -->
-		<div class="mt-16">
-			<div class="mb-8 text-center">
-				<p class="text-sm font-semibold uppercase tracking-[0.2em] text-[rgb(var(--brand-accent))]">
-					Customize your experience
-				</p>
-				<h2 class="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Add-ons & extras</h2>
-				<p class="mt-4 text-base text-fg/65">
-					All add-ons are available across packages. Mix and match to build the bar experience you have in mind.
+		<!-- Add-ons - always visible -->
+		<div class="mt-20">
+			<div class="text-center">
+				<p class="section-label centered">Customize your experience</p>
+				<h2 class="display text-4xl leading-none md:text-5xl">Add-ons & extras</h2>
+				<p class="mx-auto mt-4 max-w-xl leading-7 text-[#1e1a15]/70">
+					Mix and match across packages to build the bar you have in mind. Priced add-ons can be added
+					right in your quote; everything else we'll quote for you.
 				</p>
 			</div>
 
-			<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+			<div class="mt-10 grid gap-px border border-[#1e1a15]/25 bg-[#1e1a15]/25 sm:grid-cols-2 lg:grid-cols-4">
 				{#each addOns as group}
-					<div class="rounded-3xl border border-fg/10 bg-white/70 p-6">
-						<p class="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-[rgb(var(--brand-accent))]">
-							{group.category}
-						</p>
+					<div class="bg-[#f4f1ea] p-6">
+						<p class="eyebrow text-[#966a0b]">{group.category}</p>
 						{#if group.permitting}
-							<p class="text-sm leading-6 text-fg/70">{group.description}</p>
+							<p class="mt-4 text-sm leading-6 text-[#1e1a15]/75">{group.description}</p>
 						{:else}
 							{#if group.note}
-								<p class="mb-4 text-xs italic leading-5 text-fg/55">{group.note}</p>
+								<p class="mt-3 text-xs italic leading-5 text-[#1e1a15]/55">{group.note}</p>
 							{/if}
-							<ul class="space-y-4">
+							<ul class="mt-4 space-y-4">
 								{#each group.items as item}
-									<li class="border-b border-fg/8 pb-4 last:border-0 last:pb-0">
-										<p class="text-sm font-semibold text-[rgb(var(--brand-primary))]">
-											{item.label}{#if item.price}{/if}
+									<li class="border-b border-dashed border-[#1e1a15]/20 pb-4 last:border-0 last:pb-0">
+										<p class="flex items-baseline justify-between gap-3 text-sm font-semibold">
+											<span>{item.label}</span>
+											{#if item.price}<span class="condensed shrink-0 text-[#966a0b]">{fmtMoney(item.price)}</span>{/if}
 										</p>
-										<p class="mt-0.5 text-xs text-fg/60">{item.detail}</p>
+										<p class="mt-1 text-xs leading-5 text-[#1e1a15]/65">{item.detail}</p>
 									</li>
 								{/each}
 							</ul>
@@ -648,5 +536,16 @@
 				{/each}
 			</div>
 		</div>
-	</div>
-</section>
+	</section>
+
+	<!-- Dry hire reminder -->
+	<section class="chapter-dark px-5 py-16 text-center md:py-20">
+		<p class="eyebrow text-[#e6de7a]">You bring the drinks. We bring the bar.</p>
+		<h2 class="display mt-3 text-4xl leading-none md:text-5xl">No bar markup. Ever.</h2>
+		<p class="mx-auto mt-4 max-w-xl leading-7 text-[#f4f1ea]/75">
+			You buy your drinks at cost - we bring the 1932 truck, the taps and the bartenders. Questions about
+			kegs, cocktails or permits? <a href="/faq" class="text-[#e6de7a] underline underline-offset-4">Read the FAQ</a> or call
+			<a href="tel:+12505892665" data-track-location="pricing_cta" class="text-[#e6de7a] underline underline-offset-4">250-589-2665</a>.
+		</p>
+	</section>
+</div>

@@ -1,4 +1,5 @@
 <svelte:head>
+  <meta name="robots" content="noindex" />
   <title>Thank You | Tap Truck VI</title>
   <meta
     name="description"
