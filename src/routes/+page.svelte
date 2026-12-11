@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { reveal } from '$lib/actions/reveal';
+	import '$lib/styles/vintage.css';
 	import { weddingPackages, privatePackages, FREE_KM } from '$lib/pricing';
 
 	// Film photos live in /static/landing as <name>-900.jpg and <name>-1800.jpg
@@ -152,7 +153,7 @@
 	</button>
 {/snippet}
 
-<div class="landing bg-[#f4f1ea] text-[#1e1a15]">
+<div class="landing vintage bg-[#f4f1ea] text-[#1e1a15]">
 	<!-- HERO ---------------------------------------------------------------->
 	<section class="relative flex min-h-[100svh] items-end overflow-hidden bg-black text-white">
 		<picture>
@@ -193,12 +194,12 @@
 			<img src={img('taps').src} srcset={img('taps').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="Four chrome taps on the truck's wood-panelled bar, wedding guests behind" loading="lazy" class="object-[50%_60%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
-				<p class="eyebrow text-[#e6de7a]">How we pour</p>
 				<h2 class="display caption-title">You bring the drinks.<br />We bring the bar.</h2>
 				<p class="caption-line">No bar markup. Ever.</p>
 			</figcaption>
 		</figure>
 		<div class="chapter-body">
+			<p class="section-label">How we pour</p>
 			<p class="lead">
 				Our packages cover the truck, the taps and the people behind them - never the drinks. You buy
 				exactly what you love at cost, and return what you don't open.
@@ -226,12 +227,12 @@
 			<img src={img('taps-day').src} srcset={img('taps-day').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="Close-up of the four taps on the truck's weathered wood bar, parked beside an old barn" loading="lazy" class="object-[35%_45%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
-				<p class="eyebrow text-[#e6de7a]">Every booking includes</p>
 				<h2 class="display caption-title">No power. No water.<br />No problem.</h2>
 				<p class="caption-line">Lawn, orchard, barn or beach - if the truck can park there, we can pour there.</p>
 			</figcaption>
 		</figure>
 		<div class="chapter-body">
+			<p class="section-label">Every booking includes</p>
 			<p class="lead text-[#f4f1ea]/80">
 				The truck carries everything it needs to pour. All your venue has to provide is a spot to park.
 			</p>
@@ -257,12 +258,12 @@
 			<img src={img('valley').src} srcset={img('valley').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="The tap truck parked on a roadside above a farm valley with orchards, barns and forest" loading="lazy" class="object-[55%_88%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
-				<p class="eyebrow text-[#e6de7a]">How it works</p>
 				<h2 class="display caption-title">Four steps<br />to last call.</h2>
 				<p class="caption-line">Easy as one, two, three, pour.</p>
 			</figcaption>
 		</figure>
 		<div class="chapter-body">
+			<p class="section-label">How it works</p>
 			<p class="lead">
 				From first quote to final glass, it's as easy as one, two, three, four.
 			</p>
@@ -302,12 +303,12 @@
 			<img src={img('cheers').src} srcset={img('cheers').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="Two guests clinking glasses of cider and beer in front of the truck's taps" loading="lazy" class="object-[55%_55%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
-				<p class="eyebrow text-[#e6de7a]">Where we pour</p>
 				<h2 class="display caption-title">Made for the<br />moments that matter.</h2>
 				<p class="caption-line">Glasses up - this one's for you.</p>
 			</figcaption>
 		</figure>
 		<div class="chapter-body">
+			<p class="section-label">Where we pour</p>
 			<p class="lead">Weddings, company nights and backyard birthdays - the truck dresses up or down for all of them.</p>
 			{@render more('events', 'Weddings, corporate & private')}
 			<div id="more-events" class="expand" class:is-open={!collapsed('events')} inert={collapsed('events')}>
@@ -331,12 +332,12 @@
 			<img src={img('flowers').src} srcset={img('flowers').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="The 1932 Chevrolet tap truck dressed with wedding flowers, chalkboard tap list above the taps" loading="lazy" class="object-[50%_55%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
-				<p class="eyebrow text-[#e6de7a]">The truck</p>
 				<h2 class="display caption-title">Born in 1932.<br />Rebuilt for the party.</h2>
 				<p class="caption-line">Ninety-odd years old, and still the life of it.</p>
 			</figcaption>
 		</figure>
 		<div class="chapter-body">
+			<p class="section-label">The truck</p>
 			<p class="lead text-[#f4f1ea]/80">
 				A genuine conversation piece - the spot where guests end up, glass in hand, asking how old it is.
 			</p>
@@ -364,8 +365,8 @@
 	<!-- PACKAGES (no prices) ------------------------------------------------>
 	<section class="mx-auto max-w-6xl px-5 py-16 md:px-10 md:py-20 lg:py-28">
 		<div use:reveal class="text-center">
-			<p class="eyebrow text-[#966a0b]">The packages</p>
-			<h2 class="display mt-3 text-4xl leading-none lg:text-5xl">Choose your pour.</h2>
+			<p class="section-label centered">The packages</p>
+			<h2 class="display text-4xl leading-none lg:text-5xl">Choose your pour.</h2>
 			<p class="mx-auto mt-4 max-w-xl leading-7 text-[#1e1a15]/75">
 				Five packages, from a two-hour get-together to an eight-hour wedding. See every price and build
 				your exact quote in a couple of minutes.
@@ -403,36 +404,6 @@
 		</div>
 	</section>
 
-	<!-- CHAPTER 6: STORY ---------------------------------------------------->
-	<section class="chapter border-t border-[#1e1a15]/15 lg:[&>figure]:order-2">
-		<figure class="chapter-photo">
-			<img src={img('owners').src} srcset={img('owners').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="Adam and Cody smiling behind the Tap Truck side bar" loading="lazy" class="object-[50%_62%]" />
-			<div class="grain"></div>
-			<figcaption class="chapter-caption">
-				<p class="eyebrow text-[#e6de7a]">Our story</p>
-				<h2 class="display caption-title">Hi, we're<br />Adam & Cody.</h2>
-				<p class="caption-line">Two hospitality lifers with a soft spot for craft beer and old trucks.</p>
-			</figcaption>
-		</figure>
-		<div class="chapter-body">
-			<p class="lead">
-				We both spent years in hospitality, and getting to be part of people's big moments is still our
-				favourite part.
-			</p>
-			{@render more('story', 'Read our story')}
-			<div id="more-story" class="expand" class:is-open={!collapsed('story')} inert={collapsed('story')}>
-				<div class="overflow-hidden">
-					<p class="mt-4 leading-7 text-[#1e1a15]/75">
-						Tap Truck is how we bring it all together: putting Vancouver Island breweries on tap at the
-						Island's most beautiful spots, in a truck that fits right into the classic car scene here.
-					</p>
-					<p class="script mt-4 text-3xl text-[#966a0b]">Cheers - Adam & Cody</p>
-					<a href="/about" class="mt-3 inline-block text-sm font-semibold uppercase tracking-[0.15em] underline underline-offset-4">More about us</a>
-				</div>
-			</div>
-		</div>
-	</section>
-
 	<!-- CLOSING CTA --------------------------------------------------------->
 	<section class="relative overflow-hidden bg-black px-5 py-28 text-center text-white md:py-32 lg:py-40">
 		<img src={img('barn-door').src} srcset={img('barn-door').srcset} sizes="100vw" alt="The tap truck in silhouette under string lights at the barn door" loading="lazy" class="absolute inset-0 h-full w-full object-cover object-[60%_60%] opacity-60" />
@@ -451,96 +422,7 @@
 </div>
 
 <style>
-	.landing :global(.display) {
-		font-family: 'Oswald', 'Arial Narrow', sans-serif;
-		font-weight: 700;
-		text-transform: uppercase;
-		letter-spacing: 0.01em;
-	}
-	.landing :global(.condensed) {
-		font-family: 'Oswald', 'Arial Narrow', sans-serif;
-	}
-	.landing :global(.eyebrow) {
-		font-family: 'Oswald', 'Arial Narrow', sans-serif;
-		font-weight: 600;
-		font-size: 0.8rem;
-		letter-spacing: 0.25em;
-		text-transform: uppercase;
-	}
-	.landing :global(.script) {
-		font-family: 'Yellowtail', 'Brush Script MT', cursive;
-		font-weight: 400;
-		text-transform: none;
-		letter-spacing: 0;
-	}
-
-	/* --- Chapters: photo with caption + body. Phone first. --- */
-	.chapter {
-		display: grid;
-	}
-	.chapter-dark {
-		background: #1e1a15;
-		color: #f4f1ea;
-	}
-	.chapter-photo {
-		position: relative;
-		overflow: hidden;
-		background: #000;
-		height: 82svh;
-		min-height: 520px;
-	}
-	.chapter-photo img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-	.chapter-photo::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(to top, rgb(0 0 0 / 0.85), rgb(0 0 0 / 0.15) 55%, transparent);
-	}
-	.chapter-caption {
-		position: absolute;
-		inset-inline: 0;
-		bottom: 0;
-		z-index: 2;
-		padding: 0 1.25rem 2rem;
-		color: white;
-	}
-	.caption-title {
-		margin-top: 0.6rem;
-		font-size: 2.4rem;
-		line-height: 0.98;
-	}
-	.caption-line {
-		margin-top: 0.75rem;
-		font-family: 'Yellowtail', 'Brush Script MT', cursive;
-		font-size: 1.6rem;
-		line-height: 1.15;
-		color: #e6de7a;
-	}
-	.chapter-body {
-		padding: 2rem 1.25rem 3rem;
-	}
-	.lead {
-		font-size: 1.1rem;
-		line-height: 1.75;
-	}
-
-	/* Caption at the top for photos where the subject sits low in the frame */
-	.caption-top::after {
-		background: linear-gradient(to bottom, rgb(0 0 0 / 0.8), rgb(0 0 0 / 0.2) 50%, transparent 70%);
-	}
-	.caption-top .chapter-caption {
-		top: 0;
-		bottom: auto;
-		padding-top: 6rem;
-	}
-
-	/* Read-more button (phones) */
+	/* Read-more button and expanding panels: phones only */
 	.more-btn {
 		margin-top: 1.25rem;
 		display: inline-flex;
@@ -561,12 +443,7 @@
 		color: #966a0b;
 		transition: transform 300ms ease;
 	}
-	@media (min-width: 768px) {
-		.more-btn {
-			display: none;
-		}
-	}
-	.chapter-dark .more-icon {
+	:global(.chapter-dark) .more-icon {
 		color: #e6de7a;
 	}
 
@@ -580,102 +457,13 @@
 		grid-template-rows: 1fr;
 	}
 
-	/* Tablet: stacked, everything open */
 	@media (min-width: 768px) {
-		.chapter-photo {
-			height: 70vh;
-			min-height: 480px;
-		}
-		.chapter-caption {
-			padding: 0 2.5rem 2.5rem;
-		}
-		.caption-title {
-			font-size: 3.5rem;
-		}
-		.chapter-body {
-			padding: 2.5rem 2.5rem 4rem;
-			max-width: 48rem;
+		.more-btn {
+			display: none;
 		}
 		.expand {
 			grid-template-rows: 1fr;
 		}
-	}
-
-	/* Desktop: photo and story side by side */
-	@media (min-width: 1024px) {
-		.chapter {
-			grid-template-columns: 1fr 1fr;
-			align-items: center;
-		}
-		.chapter-photo {
-			height: auto;
-			min-height: 92vh;
-			align-self: stretch;
-		}
-		.caption-title {
-			font-size: 4rem;
-		}
-		.chapter-body {
-			padding: 5rem 4.5rem;
-			max-width: 40rem;
-		}
-	}
-
-	.cta-light,
-	.cta-ghost,
-	.cta-dark {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		padding: 1rem 1.75rem;
-		font-family: 'Oswald', 'Arial Narrow', sans-serif;
-		font-weight: 600;
-		font-size: 0.95rem;
-		letter-spacing: 0.15em;
-		text-transform: uppercase;
-		transition: background-color 250ms ease, color 250ms ease;
-	}
-	.cta-light {
-		background: #f4f1ea;
-		color: #1e1a15;
-	}
-	.cta-light:hover {
-		background: #e6de7a;
-	}
-	.cta-ghost {
-		border: 1px solid rgb(255 255 255 / 0.6);
-		color: white;
-	}
-	.cta-ghost:hover {
-		background: rgb(255 255 255 / 0.12);
-	}
-	.cta-dark {
-		background: #1e1a15;
-		color: #f4f1ea;
-	}
-	.cta-dark:hover {
-		background: #966a0b;
-	}
-
-	/* Film grain over photos */
-	.grain {
-		pointer-events: none;
-		position: absolute;
-		inset: 0;
-		z-index: 1;
-		opacity: 0.16;
-		mix-blend-mode: overlay;
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-	}
-
-	:global(.reveal-init) {
-		opacity: 0;
-		transform: translateY(24px);
-		transition: opacity 800ms ease, transform 800ms ease;
-	}
-	:global(.reveal-init.reveal-in) {
-		opacity: 1;
-		transform: none;
 	}
 
 	@media (prefers-reduced-motion: reduce) {
