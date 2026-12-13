@@ -53,7 +53,7 @@ import { trackEvent } from '$lib/utils/analytics';
 				<a href="/" class="inline-block" aria-label="Tap Truck Vancouver Island - home">
 					<img src="/nav logo bw.svg" alt="Tap Truck Vancouver Island" class="h-16 w-auto" loading="lazy" />
 				</a>
-				<p class="script mt-3 text-2xl text-[#e6de7a]">You bring the drinks - we bring the bar.</p>
+				<p class="script mt-3 text-2xl text-[#e6de7a]">Cheers from the Island.</p>
 				<p class="mt-2 max-w-sm text-sm leading-6 text-[#f4f1ea]/65">
 					A restored 1932 Chevy tap truck for weddings, private parties and corporate events across
 					Victoria and Vancouver Island.

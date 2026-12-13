@@ -189,11 +189,11 @@
 	<!-- CHAPTER 1: DRY HIRE -------------------------------------------------->
 	<section class="chapter">
 		<figure class="chapter-photo">
-			<img src={img('taps').src} srcset={img('taps').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="Four chrome taps on the truck's wood-panelled bar, wedding guests behind" loading="lazy" class="object-[50%_60%]" />
+			<img src={img('bride-pour').src} srcset={img('bride-pour').srcset} sizes="(min-width: 1024px) 50vw, 100vw" alt="A bride in a white gown pulling a pour from the Tap Truck's taps under a leafy tree" loading="lazy" class="object-[62%_55%] lg:object-[55%_62%]" />
 			<div class="grain"></div>
 			<figcaption class="chapter-caption">
-				<h2 class="display caption-title">You bring the drinks.<br />We bring the bar.</h2>
-				<p class="caption-line">No bar markup. Ever.</p>
+				<h2 class="display caption-title">Pour it<br />your way.</h2>
+				<p class="caption-line">Your drinks, at cost. No bar markup. Ever.</p>
 			</figcaption>
 		</figure>
 		<div class="chapter-body">
