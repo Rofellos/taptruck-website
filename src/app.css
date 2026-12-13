@@ -76,6 +76,10 @@
       border-radius: 0.5rem; /* rounded-xl */
       border: 2px solid rgb(var(--brand-secondary));
       color: rgb(var(--brand-secondary)); /* the light yellow */
+      /* Dark, slightly see-through fill so the buttons stay readable over light sections */
+      background: rgb(30 26 21 / 0.6);
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
       font-weight: 600;
       font-size: 0.875rem;
 

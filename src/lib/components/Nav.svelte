@@ -20,8 +20,8 @@
 <nav data-sveltekit-preload-data
   class={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
     scrolled
-      ? 'bg-zinc-950/72 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.28)]'
-      : 'bg-black/35 backdrop-blur-md border-b border-white/5'
+      ? 'bg-[#1e1a15]/80 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.28)]'
+      : 'bg-black/40 backdrop-blur-md border-b border-white/5'
   }`}
 >
 	<div class="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"></div>
@@ -41,7 +41,7 @@
 	<!-- Mobile menu button -->
 	<button
 		type="button"
-		class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[rgb(var(--brand-secondary))] text-[rgb(var(--brand-secondary))] sm:hidden"
+		class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[rgb(var(--brand-secondary))] bg-[#1e1a15]/60 text-[rgb(var(--brand-secondary))] backdrop-blur-sm sm:hidden"
 		on:click={() => (menuOpen = !menuOpen)}
 		aria-label="Toggle navigation menu"
 	>
