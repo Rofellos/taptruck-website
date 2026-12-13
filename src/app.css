@@ -8,6 +8,12 @@
    Base (tokens, globals)
 ================================ */
 @layer base {
+  /* Scale everything up gently on big monitors: 16px at 1920px wide,
+     growing to 20px (125%) by 2400px. Smaller screens are unchanged. */
+  html {
+    font-size: clamp(100%, 0.833vw, 125%);
+  }
+
   :root {
     /* Brand colors */
     --brand-primary: 74 74 74;      /* #4A4A4A */
@@ -84,6 +90,13 @@
       font-size: 0.875rem;
 
       transition: background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+    }
+
+    @media (min-width: 1024px) {
+      .nav-cta {
+        padding: 0.6rem 1.25rem;
+        font-size: 0.95rem;
+      }
     }
 
     .nav-cta:hover {
