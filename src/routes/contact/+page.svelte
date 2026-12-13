@@ -16,7 +16,7 @@
 		</div>
 	</section>
 
-	<section class="mx-auto grid max-w-4xl gap-px border-x border-b border-[#1e1a15]/20 bg-[#1e1a15]/20 md:grid-cols-3">
+	<section class="ruled mx-auto grid max-w-4xl md:grid-cols-3">
 		<a href="tel:+12505892665" data-track-location="contact_page" class="bg-[#f4f1ea] p-6 transition hover:bg-white md:p-8">
 			<p class="section-label">Call or text</p>
 			<p class="condensed text-2xl font-semibold">(250) 589-2665</p>

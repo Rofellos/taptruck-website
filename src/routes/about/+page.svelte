@@ -75,32 +75,38 @@
 	</section>
 
 	<!-- MORE THAN A BAR ----------------------------------------------------->
-	<section class="border-t border-[#1e1a15]/15 px-5 py-16 md:px-10 md:py-20 lg:py-28">
-		<div use:reveal class="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center lg:gap-16">
-			<div>
-				<p class="section-label">What we do</p>
-				<h2 class="display text-4xl leading-none lg:text-5xl">More than<br />a bar setup.</h2>
-				<div class="mt-6 space-y-5 text-lg leading-8 text-[#1e1a15]/80">
-					<p>
-						Tap Truck brings a one-of-a-kind mobile bar to weddings, private parties, corporate events
-						and celebrations across Vancouver Island.
-					</p>
-					<p>
-						At the centre of it all is our restored 1932 truck - a statement piece that pours great
-						drinks and instantly lifts the atmosphere of any event.
-					</p>
-					<p>
-						From cocktails and local craft beer on tap to bottled wine and bubbly from the side bar, we help create an
-						experience that feels seamless, memorable and uniquely yours.
-					</p>
-				</div>
-			</div>
+	<section class="chapter border-t border-[#1e1a15]/15 lg:[&>figure]:order-2">
+		<figure class="chapter-photo">
 			<img
-				src="/landing/sketch.png"
-				alt="Pen sketch of the 1932 Chevy tap truck"
+				src={img('magnolia').src}
+				srcset={img('magnolia').srcset}
+				sizes="(min-width: 1024px) 50vw, 100vw"
+				alt="The restored 1932 Chevy tap truck parked on the grass under a blossoming magnolia tree"
 				loading="lazy"
-				class="mx-auto w-full max-w-md"
+				class="object-[74%_60%] lg:object-[48%_62%]"
 			/>
+			<div class="grain"></div>
+			<figcaption class="chapter-caption">
+				<h2 class="display caption-title">More than<br />a bar setup.</h2>
+				<p class="caption-line">A 1932 classic that steals the show.</p>
+			</figcaption>
+		</figure>
+		<div class="chapter-body">
+			<p class="section-label">What we do</p>
+			<p class="lead">
+				Tap Truck brings a one-of-a-kind mobile bar to weddings, private parties, corporate events and
+				celebrations across Vancouver Island.
+			</p>
+			<div class="mt-5 space-y-5 leading-8 text-[#1e1a15]/80">
+				<p>
+					At the centre of it all is our restored 1932 truck - a statement piece that pours great drinks
+					and instantly lifts the atmosphere of any event.
+				</p>
+				<p>
+					From cocktails and local craft beer on tap to bottled wine and bubbly from the side bar, we help
+					create an experience that feels seamless, memorable and uniquely yours.
+				</p>
+			</div>
 		</div>
 	</section>
 
@@ -125,7 +131,7 @@
 				</div>
 			</div>
 
-			<ul class="mt-14 grid gap-px overflow-hidden border border-white/20 bg-white/20 md:grid-cols-3">
+			<ul class="ruled ruled-light mt-14 grid md:grid-cols-3">
 				{#each values as v, i}
 					<li use:reveal={i * 100} class="bg-[#1e1a15] p-6 lg:p-8">
 						<p class="display text-4xl text-[#e6de7a]">0{i + 1}</p>

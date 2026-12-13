@@ -230,3 +230,24 @@
 	opacity: 1;
 	transform: none;
 }
+
+/* --- Ruled grids --------------------------------------------------------
+ * Hairlines between grid cells. Each cell draws its own right and bottom
+ * rule on the inside and the grid draws the top and left edge, so every
+ * line is drawn exactly once and never vanishes at fractional pixel sizes
+ * (which a 1px gap can do when the page is scaled).
+ */
+.vintage .ruled {
+	--rule: rgb(30 26 21 / 0.25);
+	border-top: 1px solid var(--rule);
+	border-left: 1px solid var(--rule);
+}
+.vintage .ruled > * {
+	box-shadow: inset -1px 0 0 var(--rule), inset 0 -1px 0 var(--rule);
+}
+.vintage .ruled.ruled-ink {
+	--rule: #1e1a15;
+}
+.vintage .ruled.ruled-light {
+	--rule: rgb(255 255 255 / 0.2);
+}

@@ -205,7 +205,7 @@
 			{@render more('drinks', 'How it works for each drink')}
 			<div id="more-drinks" class="expand" class:is-open={!collapsed('drinks')} inert={collapsed('drinks')}>
 				<div class="overflow-hidden">
-					<div class="mt-6 grid gap-px overflow-hidden border border-[#1e1a15] bg-[#1e1a15] sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+					<div class="ruled ruled-ink mt-6 grid sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
 						{#each drinks as d, i}
 							<article class="bg-[#f4f1ea] p-5 lg:p-6">
 								<p class="condensed text-sm font-semibold tracking-[0.2em] text-[#966a0b]">0{i + 1}</p>
@@ -347,7 +347,7 @@
 						list up top and a small-block V8 up front. It photographs beautifully, and it never needs a
 						plug.
 					</p>
-					<dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden border border-white/20 bg-white/20">
+					<dl class="ruled ruled-light mt-6 grid grid-cols-2">
 						{#each stats as s}
 							<div class="flex flex-col-reverse bg-[#1e1a15] p-4">
 								<dt class="mt-1 text-xs uppercase tracking-[0.15em] text-white/60">{s.label}</dt>

@@ -506,7 +506,7 @@
 				</p>
 			</div>
 
-			<div class="mt-10 grid gap-px border border-[#1e1a15]/25 bg-[#1e1a15]/25 sm:grid-cols-2 lg:grid-cols-4">
+			<div class="ruled mt-10 grid sm:grid-cols-2 lg:grid-cols-4">
 				{#each addOns as group}
 					<div class="bg-[#f4f1ea] p-6">
 						<p class="eyebrow text-[#966a0b]">{group.category}</p>
